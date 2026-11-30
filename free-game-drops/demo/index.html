@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Game Drops demo</title>
+<style>
+  :root { --bg:#0e0f13; --panel:#17181e; --ink:#f3f3f5; --muted:#9a9cab; --red:#e0141e; --green:#2bb24c; --amber:#e08a00; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; padding:24px 16px; }
+  h1 { margin:0; font-size:clamp(28px,4vw,56px); letter-spacing:-.02em; text-align:center; }
+  .caption { min-height:2.6em; max-width:900px; text-align:center; color:var(--muted); font-size:clamp(16px,2vw,26px); line-height:1.3; transition:opacity .3s; }
+  .deck { background:#050506; padding:22px; border-radius:28px; box-shadow:0 30px 80px #0008, inset 0 0 0 2px #222; display:grid; grid-template-columns:repeat(5, var(--k)); gap:16px; --k:clamp(54px, 11vw, 132px); }
+  .key { width:var(--k); height:var(--k); border-radius:14%; background:#1a1b20; position:relative; overflow:hidden; box-shadow:inset 0 0 0 1px #2a2b33; }
+  .key.idle::after { content:""; position:absolute; inset:28%; border-radius:18%; background:#22232a; }
+  .key .art { position:absolute; inset:0; background-size:cover; background-position:center; transition:filter .4s, opacity .4s; }
+  .key .shade { position:absolute; inset:0; background:linear-gradient(#000a 0%, #0000 26%, #0000 62%, #000c 100%); }
+  .key .stripe { position:absolute; left:0; right:0; top:0; height:5.5%; }
+  .key .title { position:absolute; left:0; right:0; bottom:7%; text-align:center; font-weight:700; font-size:calc(var(--k) * .118); line-height:1.15; white-space:pre; text-shadow:0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; }
+  .key.star { outline:3px solid #fff4; outline-offset:3px; }
+  .key.press { transform:scale(.94); transition:transform .08s; }
+  .note { position:fixed; left:16px; bottom:12px; color:#6d6f7d; font-size:12px; }
+  .browser { position:fixed; right:24px; top:24px; width:min(380px,40vw); background:#fff; color:#111; border-radius:10px; box-shadow:0 20px 60px #000a; overflow:hidden; opacity:0; transform:translateY(-12px); transition:all .35s; }
+  .browser.show { opacity:1; transform:none; }
+  .browser .bar { background:#e9e9ee; padding:8px 10px; font-size:12px; color:#555; }
+  .browser .body { padding:14px; display:flex; gap:12px; align-items:center; }
+  .browser .thumb { width:64px; height:84px; border-radius:6px; background-size:cover; }
+  .browser .btn { margin-top:8px; display:inline-block; background:#2f6fd6; color:#fff; border-radius:6px; padding:6px 10px; font-size:13px; font-weight:600; }
+  .intro { position:fixed; inset:0; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:5; transition:opacity .6s; text-align:center; padding:24px; }
+  .intro p { color:var(--muted); max-width:760px; font-size:clamp(14px,1.8vw,22px); margin:0; }
+  .intro.hide { opacity:0; pointer-events:none; }
+  .logo { width:clamp(72px,10vw,128px); }
+  body.rec .deck { --k:200px; gap:22px; padding:30px; }
+  body.rec h1 { font-size:72px; }
+  body.rec .caption { font-size:34px; }
+  body.rec .browser { width:620px; right:60px; top:60px; }
+  body.rec .browser .bar { font-size:18px; padding:12px 16px; }
+  body.rec .browser .thumb { width:110px; height:146px; }
+  body.rec .browser #btitle { font-size:28px; }
+  body.rec .browser .btn { font-size:22px; padding:10px 16px; }
+  body.rec .browser .body div { font-size:20px; }
+  body.rec .note { font-size:16px; }
+  @media (max-width:520px){ .deck{ grid-template-columns:repeat(3, var(--k)); --k:28vw; } .deck .extra{ display:none; } }
+</style>
+</head>
+<body>
+  <div class="intro" id="intro">
+    <svg class="logo" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b45"/><stop offset="1" stop-color="#8a0a12"/></linearGradient></defs><rect width="256" height="256" rx="48" fill="url(#g)"/><g transform="translate(48 40) scale(6.6)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M3 7h18v4H3z M12 7v14 M12 7c-1.5-3-5.5-4-6-1.5S9 7 12 7z M12 7c1.5-3 5.5-4 6-1.5S15 7 12 7z"/></g></svg>
+    <h1>Free Game Drops</h1>
+    <p>A Stream Deck key for Epic Games Store giveaways.</p>
+    <p style="font-size:clamp(12px,1.3vw,16px)">Simulation: game titles and cover art are made-up placeholders, and time is sped up.</p>
+  </div>
+
+  <h1 id="head">Never miss a free game</h1>
+  <div class="deck" id="deck"></div>
+  <div class="caption" id="cap"></div>
+  <div class="browser" id="browser"><div class="bar">store checkout</div><div class="body"><div class="thumb" id="bthumb"></div><div><div id="btitle" style="font-weight:700"></div><div style="font-size:13px;color:#666">Price: Free</div><div class="btn">Place Order</div></div></div></div>
+  <div class="note">Not affiliated with or endorsed by Epic Games, Inc.</div>
+
+<script>
+// Placeholder cover art: original abstract posters, no real games.
+function cover(a, b, c, shape) {
+  const shapes = {
+    sun: `<circle cx="150" cy="150" r="70" fill="${c}"/><rect y="190" width="300" height="210" fill="#0006"/>`,
+    hills: `<path d="M0 260 Q80 170 160 240 T300 210 V400 H0Z" fill="${c}"/><path d="M0 310 Q100 250 200 300 T300 290 V400 H0Z" fill="#0005"/>`,
+    tower: `<rect x="120" y="90" width="60" height="230" fill="${c}"/><polygon points="110,90 150,40 190,90" fill="${c}"/><rect x="0" y="320" width="300" height="80" fill="#0006"/>`,
+    orbit: `<circle cx="150" cy="180" r="46" fill="${c}"/><ellipse cx="150" cy="180" rx="110" ry="30" fill="none" stroke="${c}" stroke-width="8"/>`,
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><defs><linearGradient id="x" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="300" height="400" fill="url(#x)"/>${shapes[shape]}</svg>`;
+  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+}
+const GAMES = {
+  lantern: { title: "Lantern Drift", art: cover("#1b2a6b", "#f08a5d", "#ffd166", "sun") },
+  orchard: { title: "Copper Orchard", art: cover("#0b3d2e", "#7bc96f", "#f4a259", "hills") },
+  ferry: { title: "Starfall Ferry", art: cover("#120c2e", "#5b3cc4", "#ffe66d", "orbit") },
+  keep: { title: "Pocket Keep", art: cover("#3b1f1f", "#d1495b", "#edae49", "tower") },
+};
+
+// The plugin's countdown rule: days at 2 days or more, hours at 2 hours or more, then hours and minutes.
+const H = 3600e3;
+function countdown(ms) {
+  if (ms >= 48 * H) return `${Math.floor(ms / (24 * H))}d`;
+  if (ms >= 2 * H) return `${Math.floor(ms / H)}h`;
+  const h = Math.floor(ms / H), m = Math.floor((ms % H) / 60e3);
+  return h ? `${h}h ${m}m` : `${m}m`;
+}
+
+const deck = document.getElementById("deck");
+const keys = [];
+for (let i = 0; i < 15; i++) {
+  const k = document.createElement("div");
+  k.className = "key idle" + (i % 5 === 4 ? " extra" : "");
+  deck.appendChild(k);
+  keys.push(k);
+}
+const STAR = 7;
+function setKey(state) {
+  const k = keys[STAR];
+  k.className = "key star";
+  k.innerHTML = `<div class="art"></div><div class="shade"></div><div class="stripe"></div><div class="title"></div>`;
+  k.querySelector(".art").style.backgroundImage = state.art || "none";
+  k.querySelector(".art").style.filter = state.dim ? "brightness(.55) saturate(.7)" : "none";
+  k.querySelector(".stripe").style.background = state.badge || "transparent";
+  k.querySelector(".title").textContent = state.title || "";
+  if (!state.art) k.style.background = "#17171c";
+}
+const cap = (t) => (document.getElementById("cap").textContent = t);
+const head = (t) => (document.getElementById("head").textContent = t);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const browser = document.getElementById("browser");
+async function press(game) {
+  keys[STAR].classList.add("press");
+  await wait(140);
+  keys[STAR].classList.remove("press");
+  document.getElementById("bthumb").style.backgroundImage = game.art;
+  document.getElementById("btitle").textContent = game.title;
+  browser.classList.add("show");
+}
+
+const params = new URLSearchParams(location.search);
+if (params.has("record")) document.body.classList.add("rec");
+// Static frames for gallery screenshots: ?frame=free|rotate2|mobile|claimed|countdown
+const FRAMES = {
+  free: () => { head("Never miss a free game"); setKey({ art: GAMES.lantern.art, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Lights up with the cover art of every free game you haven't claimed."); },
+  rotate2: () => { head("Rotates through every freebie"); setKey({ art: GAMES.orchard.art, badge: "#e0141e", title: "FREE 2/2\n2d left" }); cap("Two games this week? The key cycles through both, every 4 seconds."); },
+  mobile: () => { head("PC and mobile giveaways"); setKey({ art: GAMES.keep.art, badge: "#e0141e", title: "FREE (A)\n31h left" }); cap("Turn on Android or iOS freebies, or leave them off. Your call."); },
+  claimed: () => { head("Counts down to the next drop"); setKey({ art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: "✓ next\n3d" }); cap("All claimed? It shows next week's game and how long until it unlocks."); },
+};
+
+async function run() {
+  const intro = document.getElementById("intro");
+  if (params.get("frame")) {
+    intro.classList.add("hide");
+    FRAMES[params.get("frame")]();
+    return;
+  }
+  await wait(params.has("record") ? 3500 : 2500);
+  intro.classList.add("hide");
+  // 1. New drop
+  head("Never miss a free game");
+  setKey({ title: "" });
+  cap("Thursday, 8 AM Pacific: new free games go live.");
+  await wait(2200);
+  for (let i = 0; i < 2; i++) {
+    setKey({ art: GAMES.lantern.art, badge: "#e0141e", title: "FREE 1/2\n7d left" });
+    cap("The key lights up with the cover art of each unclaimed game…");
+    await wait(2400);
+    setKey({ art: GAMES.orchard.art, badge: "#e0141e", title: "FREE 2/2\n7d left" });
+    cap("…and rotates between them.");
+    await wait(2400);
+  }
+  // 2. Press
+  head("One press to claim");
+  cap("Press it: each game's checkout page opens. You click Place Order yourself, with no bots and no stored password.");
+  await press(GAMES.lantern);
+  await wait(3200);
+  browser.classList.remove("show");
+  // 3. Countdown
+  head("Counts down to the next drop");
+  const steps = [6.4 * 24 * H, 3.2 * 24 * H, 47.5 * H, 20 * H, 3 * H, 119 * 60e3, 45 * 60e3, 3 * 60e3];
+  for (const ms of steps) {
+    setKey({ art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: `✓ next\n${countdown(ms)}` });
+    cap(ms >= 48 * H ? "Days while it's far off…" : ms >= 2 * H ? "…hours under two days…" : "…then hours and minutes at the end.");
+    await wait(1300);
+  }
+  // 4. Next drop
+  head("And it starts over");
+  setKey({ art: GAMES.ferry.art, badge: "#e0141e", title: "FREE\n7d left" });
+  cap("Times come from the store's own UTC end dates, so daylight saving and time zones just work.");
+  await wait(3500);
+  head("Free Game Drops");
+  cap("Filters for free-to-play promos, a minimum normal price, and an ignore list. Optional mobile freebies.");
+  await wait(4000);
+  if (!params.has("record")) run();
+}
+run();
+</script>
+</body>
+</html>

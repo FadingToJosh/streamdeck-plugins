@@ -9,6 +9,7 @@ Help, documentation and issue tracking for my Stream Deck plugins. Source code i
 | **ActivelyPlaying** | Shows the game you're playing on a key, a Stream Deck + dial or the Neo infobar. | [Docs](actively-playing/README.md) · [Demo](https://fadingtojosh.github.io/streamdeck-plugins/actively-playing/demo/) |
 | **Twitchpoint** | Shows your Twitchpoint instance's drop progress, campaign ETA and next game on six keys. | [Docs](twitchpoint/README.md) · [Demo](https://fadingtojosh.github.io/streamdeck-plugins/twitchpoint/demo/) · [Link - Unpublished](https://github.com/FadingToJosh/twitchpoint/tree/main/streamdeck)|
 | **Repo Watch** | Lights up when a GitHub repository you follow has failed CI, a review request, a new PR or issue, a release or new commits, and shows stars with milestone celebrations. | [Docs and token guide](repo-watch/README.md) · [Demo](https://fadingtojosh.github.io/streamdeck-plugins/repo-watch/demo/) |
+| **Free Game Drops** | Lights up with the cover art of Epic Games Store giveaways you haven't claimed, opens checkout on a press, and counts down to the next drop. | [Docs](free-game-drops/README.md) · [Demo](https://fadingtojosh.github.io/streamdeck-plugins/free-game-drops/demo/) |
 
 ## Get help
 
@@ -18,7 +19,7 @@ Help, documentation and issue tracking for my Stream Deck plugins. Source code i
 
 ## Privacy
 
-Each plugin has its own privacy policy: [Fishing](fishing/PRIVACY.md) · [Fishing Pro](fishing-pro/PRIVACY.md) · [ActivelyPlaying](actively-playing/PRIVACY.md) · [Twitchpoint](twitchpoint/PRIVACY.md) · [Repo Watch](repo-watch/PRIVACY.md).
+Each plugin has its own privacy policy: [Fishing](fishing/PRIVACY.md) · [Fishing Pro](fishing-pro/PRIVACY.md) · [ActivelyPlaying](actively-playing/PRIVACY.md) · [Twitchpoint](twitchpoint/PRIVACY.md) · [Repo Watch](repo-watch/PRIVACY.md) · [Free Game Drops](free-game-drops/PRIVACY.md).
 
 ---
 

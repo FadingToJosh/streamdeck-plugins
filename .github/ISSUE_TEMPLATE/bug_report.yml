@@ -16,7 +16,7 @@ body:
     id: plugin
     attributes:
       label: Which plugin?
-      options: [Fishing, Fishing Pro, ActivelyPlaying, Twitchpoint, Repo Watch]
+      options: [Fishing, Fishing Pro, ActivelyPlaying, Twitchpoint, Repo Watch, Free Game Drops]
     validations:
       required: true
   - type: input
