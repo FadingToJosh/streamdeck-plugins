@@ -41,19 +41,54 @@
   body.rec .browser .btn { font-size:22px; padding:10px 16px; }
   body.rec .browser .body div { font-size:20px; }
   body.rec .note { font-size:16px; }
-  @media (max-width:520px){ .deck{ grid-template-columns:repeat(3, var(--k)); --k:28vw; } .deck .extra{ display:none; } }
+  .plus, .neo { display:none; background:#050506; border-radius:28px; box-shadow:0 30px 80px #0008, inset 0 0 0 2px #222; padding:22px; --s:1.5; }
+  .plus.show, .neo.show { display:flex; flex-direction:column; align-items:center; gap:calc(var(--s) * 14px); }
+  .strip { display:flex; gap:calc(var(--s) * 4px); background:#000; border-radius:10px; padding:calc(var(--s) * 3px); }
+  .seg { width:calc(var(--s) * 200px); height:calc(var(--s) * 100px); position:relative; background:#111216; border-radius:6px; overflow:hidden; }
+  .seg .sstripe { position:absolute; left:0; top:0; width:100%; height:calc(var(--s) * 4px); }
+  .seg .sart { position:absolute; left:calc(var(--s) * 4px); top:calc(var(--s) * 14px); width:calc(var(--s) * 76px); height:calc(var(--s) * 76px); background-size:cover; background-position:center; border-radius:4px; transition:filter .4s; }
+  .seg .t1, .seg .t2, .seg .t3, .seg .t4 { position:absolute; left:calc(var(--s) * 86px); width:calc(var(--s) * 112px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .seg .t1 { top:calc(var(--s) * 10px); font-size:calc(var(--s) * 14px); font-weight:700; }
+  .seg .t2 { top:calc(var(--s) * 33px); font-size:calc(var(--s) * 11.5px); color:#a6a8b3; }
+  .seg .t3 { top:calc(var(--s) * 50px); font-size:calc(var(--s) * 21px); font-weight:800; }
+  .seg .t4 { top:calc(var(--s) * 80px); font-size:calc(var(--s) * 10.5px); color:#8a8c99; }
+  .dials { display:flex; gap:calc(var(--s) * 4px); }
+  .dialw { width:calc(var(--s) * 200px); display:flex; justify-content:center; }
+  .dial { width:calc(var(--s) * 62px); height:calc(var(--s) * 62px); border-radius:50%; background:radial-gradient(circle at 40% 35%, #3a3b44, #121318 70%); box-shadow:inset 0 0 0 2px #2a2b33, 0 6px 16px #000a; position:relative; transition:transform .35s ease; }
+  .dial::after { content:""; position:absolute; left:50%; top:8%; width:6%; height:22%; margin-left:-3%; background:#cfd0d8; border-radius:3px; }
+  .dial.press { transform:scale(.93); }
+  .dial.star { box-shadow:inset 0 0 0 2px #2a2b33, 0 0 0 3px #fff4, 0 6px 16px #000a; }
+  .nkeys { display:grid; grid-template-columns:repeat(4, calc(var(--s) * 72px)); gap:calc(var(--s) * 10px); }
+  .nkeys div { height:calc(var(--s) * 72px); border-radius:14%; background:#1a1b20; box-shadow:inset 0 0 0 1px #2a2b33; }
+  .ibar { width:calc(var(--s) * 232px * 1.3); height:calc(var(--s) * 50px * 1.3); position:relative; background:#000; border-radius:6px; overflow:hidden; box-shadow:inset 0 0 0 1px #2a2b33; --u:calc(var(--s) * 1.3px); }
+  .ibar .nart { position:absolute; left:calc(var(--u) * 2); top:calc(var(--u) * 2); width:calc(var(--u) * 46); height:calc(var(--u) * 46); background-size:cover; background-position:center; border-radius:3px; transition:filter .4s; }
+  .ibar .n1, .ibar .n2 { position:absolute; left:calc(var(--u) * 54); width:calc(var(--u) * 172); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ibar .n1 { top:calc(var(--u) * 4); font-size:calc(var(--u) * 15); font-weight:700; }
+  .ibar .n2 { top:calc(var(--u) * 27); font-size:calc(var(--u) * 12.5); color:#c8c9d1; }
+  .nrow { display:flex; align-items:center; gap:calc(var(--s) * 14px); }
+  .tp { width:calc(var(--s) * 14px); height:calc(var(--s) * 14px); border-radius:50%; background:#1a1b20; box-shadow:inset 0 0 0 1px #33343d; }
+  body.rec .plus, body.rec .neo { --s:2.1; }
+  @media (max-width:520px){ .deck{ grid-template-columns:repeat(3, var(--k)); --k:28vw; } .deck .extra{ display:none; } .plus, .neo { --s:.42; padding:10px; } }
 </style>
 </head>
 <body>
   <div class="intro" id="intro">
     <svg class="logo" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b45"/><stop offset="1" stop-color="#8a0a12"/></linearGradient></defs><rect width="256" height="256" rx="48" fill="url(#g)"/><g transform="translate(48 40) scale(6.6)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M3 7h18v4H3z M12 7v14 M12 7c-1.5-3-5.5-4-6-1.5S9 7 12 7z M12 7c1.5-3 5.5-4 6-1.5S15 7 12 7z"/></g></svg>
     <h1>Free Game Drops</h1>
-    <p>A Stream Deck key for Epic Games Store giveaways.</p>
+    <p>A Stream Deck key, dial and Neo infobar for Epic Games Store giveaways.</p>
     <p style="font-size:clamp(12px,1.3vw,16px)">Simulation: game titles and cover art are made-up placeholders, and time is sped up.</p>
   </div>
 
   <h1 id="head">Never miss a free game</h1>
   <div class="deck" id="deck"></div>
+  <div class="plus" id="plus">
+    <div class="strip"><div class="seg"></div><div class="seg" id="seg"><div class="sstripe"></div><div class="sart"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div><div class="t4"></div></div><div class="seg"></div><div class="seg"></div></div>
+    <div class="dials"><div class="dialw"><div class="dial"></div></div><div class="dialw"><div class="dial star" id="dial"></div></div><div class="dialw"><div class="dial"></div></div><div class="dialw"><div class="dial"></div></div></div>
+  </div>
+  <div class="neo" id="neo">
+    <div class="nkeys"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="nrow"><div class="tp"></div><div class="ibar"><div class="nart"></div><div class="n1"></div><div class="n2"></div></div><div class="tp"></div></div>
+  </div>
   <div class="caption" id="cap"></div>
   <div class="browser" id="browser"><div class="bar">store checkout</div><div class="body"><div class="thumb" id="bthumb"></div><div><div id="btitle" style="font-weight:700"></div><div style="font-size:13px;color:#666">Price: Free</div><div class="btn">Place Order</div></div></div></div>
   <div class="note">Not affiliated with or endorsed by Epic Games, Inc.</div>
@@ -118,14 +153,51 @@ async function press(game) {
   browser.classList.add("show");
 }
 
+// Stream Deck + touch strip and dial, and the Stream Deck Neo infobar (same layouts as the plugin's layouts/*.json).
+function show(which) {
+  deck.style.display = which === "deck" ? "" : "none";
+  document.getElementById("plus").classList.toggle("show", which === "plus");
+  document.getElementById("neo").classList.toggle("show", which === "neo");
+}
+let dialTurn = 0;
+function setDial(st) {
+  const seg = document.getElementById("seg");
+  seg.querySelector(".sstripe").style.background = st.badge;
+  seg.querySelector(".sart").style.backgroundImage = st.art;
+  seg.querySelector(".sart").style.filter = st.dim ? "brightness(.55) saturate(.7)" : "none";
+  seg.querySelector(".t1").textContent = st.title;
+  seg.querySelector(".t2").textContent = st.sub;
+  seg.querySelector(".t3").textContent = st.time;
+  seg.querySelector(".t4").textContent = st.count || "";
+  seg.querySelector(".t3").style.color = st.dim ? "#bff5cf" : "#fff";
+}
+function turn(ticks) {
+  dialTurn += ticks * 30;
+  document.getElementById("dial").style.transform = `rotate(${dialTurn}deg)`;
+}
+function setNeo(st) {
+  const n = document.getElementById("neo");
+  n.querySelector(".nart").style.backgroundImage = st.art;
+  n.querySelector(".nart").style.filter = st.dim ? "brightness(.55) saturate(.7)" : "none";
+  n.querySelector(".n1").textContent = st.l1;
+  n.querySelector(".n2").textContent = st.l2;
+}
+const DIAL = {
+  a: { art: GAMES.lantern.art, badge: "#e0141e", title: GAMES.lantern.title, sub: "PC · was 19.99", time: "2d left", count: "1 of 2 · turn dial" },
+  b: { art: GAMES.orchard.art, badge: "#e0141e", title: GAMES.orchard.title, sub: "PC · was 14.99", time: "2d left", count: "2 of 2 · turn dial" },
+  done: { art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: "✓ All claimed", sub: "Next: " + GAMES.ferry.title, time: "in 3d" },
+};
+
 const params = new URLSearchParams(location.search);
 if (params.has("record")) document.body.classList.add("rec");
-// Static frames for gallery screenshots: ?frame=free|rotate2|mobile|claimed|countdown
+// Static frames for gallery screenshots: ?frame=free|rotate2|mobile|claimed|dial|neo
 const FRAMES = {
   free: () => { head("Never miss a free game"); setKey({ art: GAMES.lantern.art, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Lights up with the cover art of every free game you haven't claimed."); },
   rotate2: () => { head("Rotates through every freebie"); setKey({ art: GAMES.orchard.art, badge: "#e0141e", title: "FREE 2/2\n2d left" }); cap("Two games this week? The key cycles through both, every 4 seconds."); },
   mobile: () => { head("PC and mobile giveaways"); setKey({ art: GAMES.keep.art, badge: "#e0141e", title: "FREE (A)\n31h left" }); cap("Turn on Android or iOS freebies, or leave them off. Your call."); },
   claimed: () => { head("Counts down to the next drop"); setKey({ art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: "✓ next\n3d" }); cap("All claimed? It shows next week's game and how long until it unlocks."); },
+  dial: () => { head("Turn the dial to browse"); show("plus"); setDial(DIAL.a); cap("On Stream Deck +, turn the dial to flip through free games. Press or tap to open one."); },
+  neo: () => { head("Stream Deck Neo infobar"); show("neo"); setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · 2d left" }); cap("On Stream Deck Neo, the infobar shows what's left to claim, or the next drop."); },
 };
 
 async function run() {
@@ -164,13 +236,40 @@ async function run() {
     cap(ms >= 48 * H ? "Days while it's far off…" : ms >= 2 * H ? "…hours under two days…" : "…then hours and minutes at the end.");
     await wait(1300);
   }
-  // 4. Next drop
+  // 4. Dials and Neo
+  show("plus");
+  head("Turn the dial to browse");
+  setDial(DIAL.a);
+  cap("On Stream Deck +, the touch strip shows the game, its normal price, and time left.");
+  await wait(2600);
+  turn(1); setDial(DIAL.b);
+  cap("Turn the dial to flip to the next free game.");
+  await wait(2400);
+  const d = document.getElementById("dial");
+  d.classList.add("press"); await wait(160); d.classList.remove("press");
+  await press(GAMES.orchard);
+  cap("Press the dial or tap the strip to open that one. Long-touch hides a game you don't want.");
+  await wait(3000);
+  browser.classList.remove("show");
+  setDial(DIAL.done);
+  cap("All claimed? The strip counts down to the next drop.");
+  await wait(2600);
+  show("neo");
+  head("Stream Deck Neo infobar");
+  setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · 2d left" });
+  cap("On Stream Deck Neo, the infobar shows what's left to claim…");
+  await wait(2600);
+  setNeo({ art: GAMES.ferry.art, dim: true, l1: "✓ All claimed", l2: "Next drop in 3d" });
+  cap("…or how long until the next drop.");
+  await wait(2600);
+  show("deck");
+  // 5. Next drop
   head("And it starts over");
   setKey({ art: GAMES.ferry.art, badge: "#e0141e", title: "FREE\n7d left" });
   cap("Times come from the store's own UTC end dates, so daylight saving and time zones just work.");
   await wait(3500);
   head("Free Game Drops");
-  cap("Filters for free-to-play promos, a minimum normal price, and an ignore list. Optional mobile freebies.");
+  cap("Works on keys, Stream Deck + dials and the Neo infobar. Filters for free-to-play promos, a minimum normal price, and an ignore list. Optional mobile freebies.");
   await wait(4000);
   if (!params.has("record")) run();
 }

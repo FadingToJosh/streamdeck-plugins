@@ -1,6 +1,6 @@
 # Free Game Drops for Stream Deck: help and support
 
-Free Game Drops puts the Epic Games Store's free game giveaways on a Stream Deck key. When a giveaway is live that you haven't claimed, the key lights up and rotates through the cover art of each game, with the time left to grab it. Press it and each game's checkout page opens in your browser, where you click **Place Order** yourself. When everything is claimed, the key counts down to the next drop.
+Free Game Drops puts the Epic Games Store's free game giveaways on a Stream Deck key, a Stream Deck + dial, or the Stream Deck Neo infobar. When a giveaway is live that you haven't claimed, the key lights up and rotates through the cover art of each game, with the time left to grab it. Press it and each game's checkout page opens in your browser, where you click **Place Order** yourself. When everything is claimed, the key counts down to the next drop.
 
 Nothing is claimed automatically, and the plugin never asks for your Epic account or password.
 
@@ -28,6 +28,22 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 
 The key can't see your Epic library, so "claimed" means "you pressed the key for it."
 
+## Stream Deck + dials
+
+Drag Free Games onto a dial. The touch strip shows one game at a time: cover art, title, platform, normal price and time left. A red stripe means unclaimed; green means everything is claimed, and the strip shows the next game with a countdown.
+
+- **Turn** to browse the free games (or the upcoming ones once everything is claimed).
+- **Press the dial or tap the strip** to open the selected game and mark it claimed.
+- **Long-touch the strip** to hide that game. Untick it under Ignore in settings to bring it back.
+
+![Stream Deck + touch strip](images/gallery-6-dial.png)
+
+## Stream Deck Neo infobar
+
+Drag Free Games onto the Neo's infobar. It shows how many games are left to claim and the time left on each, or, once everything is claimed, the countdown to the next drop. The infobar can't be pressed, so put the action on a key too if you want one-press checkout.
+
+![Stream Deck Neo infobar](images/gallery-7-neo.png)
+
 ## Settings
 
 - **When pressed, open:** the checkout page or the store page.
@@ -39,7 +55,7 @@ The key can't see your Epic library, so "claimed" means "you pressed the key for
 
 Times come from the store's own UTC end dates, so daylight saving and your time zone are handled. The settings panel shows the next drop in your local time.
 
-Requirements: Stream Deck 6.9 or later, macOS 12+ or Windows 10+.
+Requirements: Stream Deck 7.6 or later, macOS 12+ or Windows 10+.
 
 ## Privacy
 
