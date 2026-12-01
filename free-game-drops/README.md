@@ -10,6 +10,8 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 
 ![Free Game Drops](images/thumbnail-1920x960.png)
 
+![Review score badge](images/gallery-8-score.png)
+
 ## Setup
 
 1. **Install** Free Game Drops from the Elgato Marketplace. Needs Windows 10+ or macOS 12+, and Stream Deck 7.6+.
@@ -59,6 +61,7 @@ Drag Free Games onto the Neo's infobar. It shows how many games are left to clai
 - **When pressed, open:** the checkout page or the store page.
 - **Mobile freebies:** Off, Android, iOS, or both.
 - **Skip free-to-play promos:** hides "giveaways" of games that are always free.
+- **Show review score:** a badge in the corner of each game's art. A coloured number is the critic average shown on the game's Epic store page (from OpenCritic): green 75 and up, yellow 60 to 74, red below 60. If critics haven't scored it, you see Epic's player rating instead, like ★4.8.
 - **Only games normally priced at least:** hides giveaways of games below a normal price you choose.
 - **Ignore:** tick any game in the "Right now" list to hide it.
 - **Store country:** the country your Epic account is set to. Giveaways and prices can differ by region.

@@ -18,6 +18,9 @@
   .key .shade { position:absolute; inset:0; background:linear-gradient(#000a 0%, #0000 26%, #0000 62%, #000c 100%); }
   .key .stripe { position:absolute; left:0; right:0; top:0; height:5.5%; }
   .key .title { position:absolute; left:0; right:0; bottom:7%; text-align:center; font-weight:700; font-size:calc(var(--k) * .118); line-height:1.15; white-space:pre; text-shadow:0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; }
+  .score { position:absolute; right:5.5%; top:9.5%; padding:.5% 6%; border-radius:5px; font-weight:800; font-size:calc(var(--k) * .15); line-height:1.35; color:#0b0c0f; z-index:2; }
+  .score.stars { background:#000b; color:#ffd166; }
+  .seg .score { font-size:calc(var(--s) * 11px); right:auto; left:calc(var(--s) * 48px); top:calc(var(--s) * 17px); }
   .key.star { outline:3px solid #fff4; outline-offset:3px; }
   .key.press { transform:scale(.94); transition:transform .08s; }
   .note { position:fixed; left:16px; bottom:12px; color:#6d6f7d; font-size:12px; }
@@ -138,8 +141,15 @@ function setKey(state) {
   k.querySelector(".art").style.filter = state.dim ? "brightness(.55) saturate(.7)" : "none";
   k.querySelector(".stripe").style.background = state.badge || "transparent";
   k.querySelector(".title").textContent = state.title || "";
+  if (state.score) k.insertAdjacentHTML("beforeend", scoreHtml(state.score));
   if (!state.art) k.style.background = "#17171c";
 }
+// Review score badge: critic average (green 75+, yellow 60-74, red below) or player stars.
+function scoreHtml(sc) {
+  if (typeof sc === "number") return `<div class="score" style="background:${sc >= 75 ? "#3ccf6e" : sc >= 60 ? "#f2c037" : "#ff5a5f"}">${sc}</div>`;
+  return `<div class="score stars">★${sc}</div>`;
+}
+const SCORE = { lantern: 79, orchard: "4.6", ferry: 88, keep: "4.3" };
 const cap = (t) => (document.getElementById("cap").textContent = t);
 const head = (t) => (document.getElementById("head").textContent = t);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -169,6 +179,8 @@ function setDial(st) {
   seg.querySelector(".t2").textContent = st.sub;
   seg.querySelector(".t3").textContent = st.time;
   seg.querySelector(".t4").textContent = st.count || "";
+  seg.querySelectorAll(".score").forEach((e) => e.remove());
+  if (st.score) seg.insertAdjacentHTML("beforeend", scoreHtml(st.score));
   seg.querySelector(".t3").style.color = st.dim ? "#bff5cf" : "#fff";
 }
 function turn(ticks) {
@@ -183,21 +195,22 @@ function setNeo(st) {
   n.querySelector(".n2").textContent = st.l2;
 }
 const DIAL = {
-  a: { art: GAMES.lantern.art, badge: "#e0141e", title: GAMES.lantern.title, sub: "PC · was 19.99", time: "2d left", count: "1 of 2 · turn dial" },
-  b: { art: GAMES.orchard.art, badge: "#e0141e", title: GAMES.orchard.title, sub: "PC · was 14.99", time: "2d left", count: "2 of 2 · turn dial" },
-  done: { art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: "✓ All claimed", sub: "Next: " + GAMES.ferry.title, time: "in 3d" },
+  a: { art: GAMES.lantern.art, badge: "#e0141e", title: GAMES.lantern.title, sub: "PC · was 19.99", time: "2d left", count: "1 of 2 · turn dial", score: SCORE.lantern },
+  b: { art: GAMES.orchard.art, badge: "#e0141e", title: GAMES.orchard.title, sub: "PC · was 14.99", time: "2d left", count: "2 of 2 · turn dial", score: SCORE.orchard },
+  done: { art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: "✓ All claimed", sub: "Next: " + GAMES.ferry.title, time: "in 3d", score: SCORE.ferry },
 };
 
 const params = new URLSearchParams(location.search);
 if (params.has("record")) document.body.classList.add("rec");
 // Static frames for gallery screenshots: ?frame=free|rotate2|mobile|claimed|dial|neo
 const FRAMES = {
-  free: () => { head("Never miss a free game"); setKey({ art: GAMES.lantern.art, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Lights up with the cover art of every free game you haven't claimed."); },
-  rotate2: () => { head("Rotates through every freebie"); setKey({ art: GAMES.orchard.art, badge: "#e0141e", title: "FREE 2/2\n2d left" }); cap("Two games this week? The key cycles through both, every 4 seconds."); },
-  mobile: () => { head("PC and mobile giveaways"); setKey({ art: GAMES.keep.art, badge: "#e0141e", title: "FREE (A)\n31h left" }); cap("Turn on Android or iOS freebies, or leave them off. Your call."); },
-  claimed: () => { head("Counts down to the next drop"); setKey({ art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: "✓ next\n3d" }); cap("All claimed? It shows next week's game and how long until it unlocks."); },
+  free: () => { head("Never miss a free game"); setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Lights up with the cover art of every free game you haven't claimed."); },
+  rotate2: () => { head("Rotates through every freebie"); setKey({ art: GAMES.orchard.art, score: SCORE.orchard, badge: "#e0141e", title: "FREE 2/2\n2d left" }); cap("Two games this week? The key cycles through both, every 4 seconds."); },
+  mobile: () => { head("PC and mobile giveaways"); setKey({ art: GAMES.keep.art, score: SCORE.keep, badge: "#e0141e", title: "FREE (A)\n31h left" }); cap("Turn on Android or iOS freebies, or leave them off. Your call."); },
+  claimed: () => { head("Counts down to the next drop"); setKey({ art: GAMES.ferry.art, score: SCORE.ferry, badge: "#2bb24c", dim: true, title: "✓ next\n3d" }); cap("All claimed? It shows next week's game and how long until it unlocks."); },
+  score: () => { head("See if it's worth it"); setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Each game shows its critic average, or the player rating when critics haven't scored it."); },
   dial: () => { head("Turn the dial to browse"); show("plus"); setDial(DIAL.a); cap("On Stream Deck +, turn the dial to flip through free games. Press or tap to open one."); },
-  neo: () => { head("Stream Deck Neo infobar"); show("neo"); setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · 2d left" }); cap("On Stream Deck Neo, the infobar shows what's left to claim, or the next drop."); },
+  neo: () => { head("Stream Deck Neo infobar"); show("neo"); setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · critics 79 · 2d left" }); cap("On Stream Deck Neo, the infobar shows what's left to claim, or the next drop."); },
 };
 
 async function run() {
@@ -215,11 +228,11 @@ async function run() {
   cap("Thursday, 8 AM Pacific: new free games go live.");
   await wait(2200);
   for (let i = 0; i < 2; i++) {
-    setKey({ art: GAMES.lantern.art, badge: "#e0141e", title: "FREE 1/2\n7d left" });
+    setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n7d left" });
     cap("The key lights up with the cover art of each unclaimed game…");
     await wait(2400);
-    setKey({ art: GAMES.orchard.art, badge: "#e0141e", title: "FREE 2/2\n7d left" });
-    cap("…and rotates between them.");
+    setKey({ art: GAMES.orchard.art, score: SCORE.orchard, badge: "#e0141e", title: "FREE 2/2\n7d left" });
+    cap("…and rotates between them, with a critic score or player rating on each.");
     await wait(2400);
   }
   // 2. Press
@@ -232,7 +245,7 @@ async function run() {
   head("Counts down to the next drop");
   const steps = [6.4 * 24 * H, 3.2 * 24 * H, 47.5 * H, 20 * H, 3 * H, 119 * 60e3, 45 * 60e3, 3 * 60e3];
   for (const ms of steps) {
-    setKey({ art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: `✓ next\n${countdown(ms)}` });
+    setKey({ art: GAMES.ferry.art, score: SCORE.ferry, badge: "#2bb24c", dim: true, title: `✓ next\n${countdown(ms)}` });
     cap(ms >= 48 * H ? "Days while it's far off…" : ms >= 2 * H ? "…hours under two days…" : "…then hours and minutes at the end.");
     await wait(1300);
   }
@@ -256,7 +269,7 @@ async function run() {
   await wait(2600);
   show("neo");
   head("Stream Deck Neo infobar");
-  setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · 2d left" });
+  setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · critics 79 · 2d left" });
   cap("On Stream Deck Neo, the infobar shows what's left to claim…");
   await wait(2600);
   setNeo({ art: GAMES.ferry.art, dim: true, l1: "✓ All claimed", l2: "Next drop in 3d" });
@@ -265,7 +278,7 @@ async function run() {
   show("deck");
   // 5. Next drop
   head("And it starts over");
-  setKey({ art: GAMES.ferry.art, badge: "#e0141e", title: "FREE\n7d left" });
+  setKey({ art: GAMES.ferry.art, score: SCORE.ferry, badge: "#e0141e", title: "FREE\n7d left" });
   cap("Times come from the store's own UTC end dates, so daylight saving and time zones just work.");
   await wait(3500);
   head("Free Game Drops");
