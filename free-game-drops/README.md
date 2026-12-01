@@ -10,12 +10,14 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 
 ![Free Game Drops](images/thumbnail-1920x960.png)
 
+![Review score badge](images/gallery-8-score.png)
+
 ## Setup
 
 1. **Install** Free Game Drops from the Elgato Marketplace. Needs Windows 10+ or macOS 12+, and Stream Deck 7.6+.
 2. **Place it.** Drag **Free Games** onto a key. It also works on a [Stream Deck + dial](#stream-deck--dials) and the [Neo infobar](#stream-deck-neo-infobar).
 3. **Set your store country** in the key's settings if it isn't your Epic account's country, since giveaways and prices can differ by region.
-4. **Optional:** add mobile giveaways, skip free-to-play promos, or set a minimum normal price. See [Settings](#settings).
+4. **Optional:** skip free-to-play promos, set a minimum normal price, or turn off review scores. See [Settings](#settings).
 5. **Claim.** When the key lights up, press it. Each game's checkout page opens in your browser, where you click **Place Order** yourself.
 
 There's no account or password to enter.
@@ -29,8 +31,9 @@ There's no account or password to enter.
 
 | Key | Meaning |
 | --- | --- |
-| Cover art, red stripe, `FREE 1/2` + time left | Free games you haven't claimed. With more than one, the key rotates every 4 seconds. `(A)` or `(iOS)` marks a mobile giveaway. |
+| Cover art, red stripe, `FREE 1/2` + time left | Free games you haven't claimed. With more than one, the key rotates every 4 seconds. |
 | Next game's art dimmed, green stripe, `✓ next` + countdown | Everything is claimed. The countdown shows days while 2 or more days remain, hours under 2 days, and hours and minutes under 2 hours. |
+| Coloured number in the top-right corner | The percentage of Steam user reviews that are positive. Green 80+, light green 70 to 79, yellow 40 to 69, red below 40. |
 | Grey `?` | The store couldn't be reached. Pressing opens the free games page. |
 
 **Press** opens the checkout page (or the store page, if you choose that in settings) for every unclaimed game, and marks them claimed.
@@ -57,8 +60,8 @@ Drag Free Games onto the Neo's infobar. It shows how many games are left to clai
 ## Settings
 
 - **When pressed, open:** the checkout page or the store page.
-- **Mobile freebies:** Off, Android, iOS, or both.
 - **Skip free-to-play promos:** hides "giveaways" of games that are always free.
+- **Show review score:** a badge in the corner of each game's art with the percentage of positive Steam user reviews: green 80 and up, light green 70 to 79, yellow 40 to 69, red below 40. Games that aren't on Steam under the same name, or have fewer than 10 reviews, show no badge.
 - **Only games normally priced at least:** hides giveaways of games below a normal price you choose.
 - **Ignore:** tick any game in the "Right now" list to hide it.
 - **Store country:** the country your Epic account is set to. Giveaways and prices can differ by region.
@@ -73,4 +76,4 @@ The plugin collects no data and needs no login. It talks only to Epic's public s
 
 ---
 
-Free Game Drops is an independent project. It is not affiliated with or endorsed by Epic Games, Inc. or Elgato. Epic Games and Epic Games Store are trademarks of Epic Games, Inc.
+Free Game Drops is an independent project. It is not affiliated with or endorsed by Epic Games, Inc. or Elgato. Epic Games and Epic Games Store are trademarks of Epic Games, Inc. Steam is a trademark of Valve Corporation; review scores come from Steam user reviews.
