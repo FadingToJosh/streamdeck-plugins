@@ -10,6 +10,16 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 
 ![Free Game Drops](images/thumbnail-1920x960.png)
 
+## Setup
+
+1. **Install** Free Game Drops from the Elgato Marketplace. Needs Windows 10+ or macOS 12+, and Stream Deck 7.6+.
+2. **Place it.** Drag **Free Games** onto a key. It also works on a [Stream Deck + dial](#stream-deck--dials) and the [Neo infobar](#stream-deck-neo-infobar).
+3. **Set your store country** in the key's settings if it isn't your Epic account's country, since giveaways and prices can differ by region.
+4. **Optional:** add mobile giveaways, skip free-to-play promos, or set a minimum normal price. See [Settings](#settings).
+5. **Claim.** When the key lights up, press it. Each game's checkout page opens in your browser, where you click **Place Order** yourself.
+
+There's no account or password to enter.
+
 ## Get help
 
 - **Something isn't working?** [Open a bug report](https://github.com/FadingToJosh/streamdeck-plugins/issues/new?template=bug_report.yml) and pick Free Game Drops. Check [existing Free Game Drops issues](https://github.com/FadingToJosh/streamdeck-plugins/issues?q=is%3Aissue+%22Free+Game+Drops%22) first.

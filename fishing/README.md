@@ -8,6 +8,15 @@ A fishing game played on your Stream Deck keys. Cast your line, watch for a bite
 
 **Try it in your browser:** [interactive demo](https://fadingtojosh.github.io/streamdeck-plugins/fishing/demo/) (a simulation that runs the plugin's real game code).
 
+## Setup
+
+1. **Install** Fishing from the [Elgato Marketplace](https://marketplace.elgato.com/product/fishing-d8a993c1-784e-42f2-9084-55ca16fb542c). It's free. It appears as **Fishing** in the Stream Deck app's action list. Needs Windows 10+ and Stream Deck 7.1+.
+2. **Place the keys.** For two-key play, put **Fishing Spot** (the water) and **Fishing Rod** side by side. Or drag **Fishing** onto one key for the whole game on a single key. You can add several **Fishing** keys for separate games.
+3. **Play.** Press to cast, wait for **BITE!**, then press within 1.5 seconds to reel in. See [How to play](#how-to-play).
+4. **Check your collection.** Hold any fishing key to open the tackle box.
+
+There are no settings, accounts or internet connection to set up.
+
 ## Actions
 
 | Action | What it does |

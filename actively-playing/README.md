@@ -6,6 +6,15 @@ Puts the game you're playing on a Stream Deck key. Launch a game and the key sho
 
 **Try it in your browser:** [interactive demo](https://fadingtojosh.github.io/streamdeck-plugins/actively-playing/demo/) (a simulation that runs the plugin's real game detection against a pretend PC).
 
+## Setup
+
+1. **Install** ActivelyPlaying from the [Elgato Marketplace](https://marketplace.elgato.com/product/activelyplaying-ec356cf8-8fbe-4e2d-9734-3c28dcb97057). It's free. Needs Windows 10+ and Stream Deck 7.6+.
+2. **Place it.** Drag **Now Playing** onto a key, a Stream Deck + dial, or the Neo infobar.
+3. **Launch a game.** The key shows its icon and name within a few seconds. The first run needs an internet connection to download the game list. After that it works from a cached copy.
+4. **Optional:** open the key's settings to pick an icon style, hide the name, add games it doesn't recognize, or ignore programs. See [Settings](#settings-per-key).
+
+Discord doesn't need to be installed or running, and there's no account to connect.
+
 ## Where it works
 
 - **Keys** on any Stream Deck: the game's icon, with its name as the title.
