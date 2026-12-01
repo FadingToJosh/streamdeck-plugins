@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Deck plugins by FadingToJosh</title>
+<meta name="description" content="Stream Deck plugins by FadingToJosh: Fishing, Fishing Pro, ActivelyPlaying, Repo Watch and Free Game Drops. Live demos, docs and Elgato Marketplace links.">
+<meta property="og:title" content="Stream Deck plugins by FadingToJosh">
+<meta property="og:description" content="Small Stream Deck plugins for things I wished existed. Try each one in your browser.">
+<meta property="og:image" content="https://fadingtojosh.github.io/streamdeck-plugins/assets/cards/fishing-pro.jpg">
+<link rel="icon" href="assets/icons/fishing.png">
+<style>
+:root {
+	--bg: #0b0e14; --bg-2: #0f131b; --panel: #141923; --panel-2: #1a2030; --line: #262d3c; --line-2: #333c4f;
+	--fg: #eef1f6; --muted: #8b94a7; --dim: #5d6679;
+	--accent: #34d1bf; --signal: #ff7a45; --ok: #7ee081;
+	--radius: 18px;
+	--mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+	color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+
+/* Top bar */
+.top { display: flex; align-items: center; gap: 12px; padding: 20px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
+.brand .mark { width: 30px; height: 30px; border-radius: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 5px; background: var(--panel-2); border: 1px solid var(--line-2); }
+.brand .mark i { border-radius: 2px; background: var(--dim); }
+.brand .mark i:nth-child(2) { background: var(--accent); }
+.brand .mark i:nth-child(6) { background: var(--signal); }
+.brand span { color: var(--muted); font-weight: 500; }
+.top nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; padding: 40px 0 56px; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; gap: 32px; padding: 20px 0 40px; } }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+.hero h1 { font-size: clamp(34px, 5.2vw, 56px); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 18px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lede { color: var(--muted); font-size: 18px; margin: 0 0 26px; max-width: 560px; }
+.tally { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.tally li { display: flex; align-items: baseline; gap: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 14px; color: var(--muted); }
+.tally b { font: 700 20px/1 var(--mono); color: var(--fg); }
+
+/* The mini deck of plugins */
+.deck { background: linear-gradient(180deg, #232a38, #161b25); border: 1px solid var(--line-2); border-radius: 28px; padding: 20px; box-shadow: 0 40px 70px -40px #000, inset 0 1px 0 #ffffff14; }
+.deck .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.deck a.key { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #0d1016; box-shadow: 0 0 0 1px #00000080, 0 4px 0 #0a0c11; display: grid; place-items: center; text-decoration: none; transition: transform .1s, box-shadow .15s; }
+.deck a.key img { width: 62%; height: 62%; object-fit: contain; border-radius: 14%; }
+.deck a.key span { position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: 10.5px; font-weight: 600; color: #c9d0dd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+.deck a.key:hover { box-shadow: 0 0 0 2px var(--accent), 0 4px 0 #0a0c11; }
+.deck a.key:active { transform: translateY(3px); box-shadow: 0 0 0 2px var(--accent), 0 1px 0 #0a0c11; }
+.deck a.key.pending::after { content: ""; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 10px var(--signal); }
+.deck a.key.gh::after { content: ""; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+.deck .legend { display: flex; justify-content: center; gap: 16px; margin-top: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.deck .legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+@media (max-width: 600px) { .deck { padding: 14px; border-radius: 22px; } .deck .keys { gap: 10px; } .deck a.key span { font-size: 9.5px; } }
+
+/* Section heads + filter */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 28px; margin-bottom: 8px; }
+.bar h2 { margin: 0; font-size: 15px; font: 600 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button { font: inherit; font-size: 13px; font-weight: 600; color: var(--muted); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.filters button:hover { color: var(--fg); }
+.filters button[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+
+/* Plugin entries */
+.plugin { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 36px; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
+.plugin:nth-of-type(even) .media { order: 2; }
+@media (max-width: 900px) { .plugin { grid-template-columns: 1fr; gap: 22px; padding: 32px 0; } .plugin:nth-of-type(even) .media { order: 0; } }
+.media { min-width: 0; }
+.media .shot { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-2); background: var(--panel); aspect-ratio: 2 / 1; }
+.media .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.media .shot:hover img { transform: scale(1.02); }
+.media .try { margin-top: 12px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.media .try a { font-weight: 600; text-decoration: none; }
+.media .try a:hover { text-decoration: underline; }
+
+.info { min-width: 0; display: flex; flex-direction: column; }
+.status { display: inline-flex; align-items: center; gap: 8px; font: 600 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ok); margin-bottom: 14px; }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+.status.review { color: var(--signal); }
+.status.gh { color: var(--muted); }
+.title { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.title img { width: 48px; height: 48px; border-radius: 11px; flex: none; }
+.title h3 { margin: 0; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.025em; line-height: 1.1; }
+.title .price { margin-left: auto; font: 700 15px/1 var(--mono); padding: 7px 10px; border-radius: 9px; background: var(--panel-2); border: 1px solid var(--line-2); white-space: nowrap; }
+.pitch { color: var(--muted); margin: 0 0 16px; font-size: 16.5px; }
+.points { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 7px; font-size: 15px; }
+.points li { position: relative; padding-left: 20px; }
+.points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); opacity: .8; }
+
+.specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 0 0 22px; }
+.specs div { background: var(--bg-2); padding: 10px 12px; min-width: 0; }
+.specs div.wide { grid-column: 1 / -1; }
+.specs dt { font: 600 10.5px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
+.specs dd { margin: 0; font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chips span { font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line-2); }
+.chips span.no { color: var(--dim); text-decoration: line-through; text-decoration-color: #ffffff30; }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 15px; border-radius: 11px; border: 1px solid var(--line-2); color: var(--fg); background: var(--panel-2); transition: background .15s, transform .08s; }
+.btn:hover { background: #242c3e; }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #062420; }
+.btn.primary:hover { background: #4ee0cf; }
+.btn.waiting { background: transparent; border-style: dashed; color: var(--muted); cursor: default; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+/* GitHub-only row */
+.gh-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 26px 0 8px; }
+.gh-row img { width: 56px; height: 56px; border-radius: 12px; background: #1a1a1e; }
+.gh-row h3 { margin: 0 0 2px; font-size: 20px; }
+.gh-row p { margin: 0; color: var(--muted); font-size: 15px; }
+.gh-row .actions { margin: 0; }
+@media (max-width: 700px) { .gh-row { grid-template-columns: auto minmax(0, 1fr); } .gh-row .actions { grid-column: 1 / -1; } }
+
+.is-hidden { display: none !important; }
+
+/* Help + footer */
+.help { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 48px 0 0; }
+@media (max-width: 800px) { .help { grid-template-columns: 1fr; } }
+.help a { display: block; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; color: var(--fg); }
+.help a:hover { border-color: var(--line-2); background: var(--panel-2); }
+.help b { display: block; margin-bottom: 4px; }
+.help span { color: var(--muted); font-size: 14px; }
+footer { padding: 40px 0 56px; color: var(--dim); font-size: 13px; }
+footer p { margin: 0 0 6px; }
+footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+	<a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>FadingToJosh <span>/ Stream Deck plugins</span></a>
+	<nav>
+		<a href="https://marketplace.elgato.com/@fadingtojosh">Marketplace profile</a>
+		<a href="#help">Get help</a>
+		<a href="https://github.com/FadingToJosh/streamdeck-plugins">GitHub</a>
+	</nav>
+</header>
+
+<section class="hero">
+	<div>
+		<p class="eyebrow">Stream Deck plugins</p>
+		<h1>Plugins for the things I wished my <em>Stream Deck</em> already did.</h1>
+		<p class="lede">Games to play between tasks, the game you're playing on a key, GitHub alerts, and free game reminders. Every plugin has a demo that runs in your browser, so you can try the keys before you install anything.</p>
+		<ul class="tally">
+			<li><b>3</b> on the Elgato Marketplace</li>
+			<li><b>2</b> in review</li>
+			<li><b>1</b> on GitHub</li>
+		</ul>
+	</div>
+	<div class="deck" aria-label="Jump to a plugin">
+		<div class="keys">
+			<a class="key" href="#fishing-pro"><img src="assets/icons/fishing-pro.png" alt=""><span>Fishing Pro</span></a>
+			<a class="key" href="#fishing"><img src="assets/icons/fishing.png" alt=""><span>Fishing</span></a>
+			<a class="key" href="#actively-playing"><img src="assets/icons/actively-playing.png" alt=""><span>ActivelyPlaying</span></a>
+			<a class="key pending" href="#repo-watch"><img src="assets/icons/repo-watch.png" alt=""><span>Repo Watch</span></a>
+			<a class="key pending" href="#free-game-drops"><img src="assets/icons/free-game-drops.png" alt=""><span>Free Game Drops</span></a>
+			<a class="key gh" href="#twitchpoint"><img src="assets/icons/twitchpoint.png" alt=""><span>Twitchpoint</span></a>
+		</div>
+		<div class="legend"><span><i style="background:var(--ok)"></i>Marketplace</span><span><i style="background:var(--signal)"></i>In review</span><span><i style="background:var(--dim)"></i>GitHub only</span></div>
+	</div>
+</section>
+
+<div class="bar">
+	<h2 id="plugins">The plugins</h2>
+	<div class="filters" role="group" aria-label="Filter plugins">
+		<button type="button" data-filter="all" aria-pressed="true">All</button>
+		<button type="button" data-filter="live" aria-pressed="false">On the Marketplace</button>
+		<button type="button" data-filter="review" aria-pressed="false">In review</button>
+	</div>
+</div>
+
+<main>
+
+<!-- ============ On the Marketplace ============ -->
+
+<article class="plugin" id="fishing-pro" data-state="live">
+	<div class="media">
+		<a class="shot" href="https://fadingtojosh.github.io/streamdeck-plugins/fishing-pro/demo/"><img src="assets/cards/fishing-pro.jpg" alt="Fishing Pro: OBS overlay, a BITE key and a rare variant catch" loading="lazy" width="1200" height="600"></a>
+		<p class="try">▶ <a href="https://fadingtojosh.github.io/streamdeck-plugins/fishing-pro/demo/">Play the demo in your browser</a></p>
+	</div>
+	<div class="info">
+		<span class="status">On the Elgato Marketplace</span>
+		<div class="title"><img src="assets/icons/fishing-pro.png" alt=""><h3>Fishing Pro</h3><span class="price">$5.00</span></div>
+		<p class="pitch">The full fishing game, built for streaming. Cast, wait for the bite and reel in one of 28 fish, while your chat plays along.</p>
+		<ul class="points">
+			<li>Rare variants of every fish and four rods to unlock</li>
+			<li>OBS overlay with catch pop-ups and a live bobber</li>
+			<li>Chat plays with !cast and !reel on Twitch, plus YouTube and Kick via Streamer.bot</li>
+			<li>Leaderboard key and a record holder for every fish</li>
+		</ul>
+		<dl class="specs">
+			<div><dt>Works on</dt><dd>Windows</dd></div>
+			<div><dt>Needs</dt><dd>Stream Deck 7.6+</dd></div>
+			<div class="wide"><dt>Hardware</dt><dd class="chips"><span>Keys</span><span>Neo infobar</span><span class="no">Stream Deck + dials</span></dd></div>
+			<div><dt>Languages</dt><dd>EN, ES, RU, DE, PT, FR</dd></div>
+			<div><dt>Version</dt><dd>1.4</dd></div>
+		</dl>
+		<div class="actions">
+			<a class="btn primary" href="https://marketplace.elgato.com/product/fishing-pro-4fab8286-85f8-4e17-bb5e-224b6e723afb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3.5h1.6l1.5 7h6.4l1.3-5H5.2"/><circle cx="6.8" cy="13" r="1"/><circle cx="11.8" cy="13" r="1"/></svg>Buy on the Elgato Marketplace</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/fishing-pro/">Docs</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/fishing-pro/PRIVACY.html">Privacy</a>
+		</div>
+	</div>
+</article>
+
+<article class="plugin" id="fishing" data-state="live">
+	<div class="media">
+		<a class="shot" href="https://fadingtojosh.github.io/streamdeck-plugins/fishing/demo/"><img src="assets/cards/fishing.jpg" alt="Fishing: a BITE key and a legendary Golden Carp catch" loading="lazy" width="1200" height="600"></a>
+		<p class="try">▶ <a href="https://fadingtojosh.github.io/streamdeck-plugins/fishing/demo/">Play the demo in your browser</a></p>
+	</div>
+	<div class="info">
+		<span class="status">On the Elgato Marketplace</span>
+		<div class="title"><img src="assets/icons/fishing.png" alt=""><h3>Fishing</h3><span class="price">Free</span></div>
+		<p class="pitch">A relaxing reaction game on your keys. Cast, watch the bobber, and press within a second and a half of the bite to land the fish.</p>
+		<ul class="points">
+			<li>21 illustrated fish, from Minnow to the Lake Monster</li>
+			<li>Play on two keys (water and rod) or one all-in-one key</li>
+			<li>Hold any fishing key to open your tackle box of catches</li>
+			<li>No settings, accounts or internet connection</li>
+		</ul>
+		<dl class="specs">
+			<div><dt>Works on</dt><dd>Windows</dd></div>
+			<div><dt>Needs</dt><dd>Stream Deck 7.1+</dd></div>
+			<div class="wide"><dt>Hardware</dt><dd class="chips"><span>Keys</span><span class="no">Stream Deck + dials</span><span class="no">Neo infobar</span></dd></div>
+			<div><dt>Languages</dt><dd>English</dd></div>
+			<div><dt>Version</dt><dd>1.4.1</dd></div>
+		</dl>
+		<div class="actions">
+			<a class="btn primary" href="https://marketplace.elgato.com/product/fishing-d8a993c1-784e-42f2-9084-55ca16fb542c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2.5v8m0 0-3-3m3 3 3-3M3 13.5h10"/></svg>Get it free on the Marketplace</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/fishing/">Docs</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/fishing/PRIVACY.html">Privacy</a>
+		</div>
+	</div>
+</article>
+
+<article class="plugin" id="actively-playing" data-state="live">
+	<div class="media">
+		<a class="shot" href="https://fadingtojosh.github.io/streamdeck-plugins/actively-playing/demo/"><img src="assets/cards/actively-playing.jpg" alt="ActivelyPlaying: a running game's icon appears on a Stream Deck key" loading="lazy" width="1200" height="600"></a>
+		<p class="try">▶ <a href="https://fadingtojosh.github.io/streamdeck-plugins/actively-playing/demo/">Try the demo in your browser</a></p>
+	</div>
+	<div class="info">
+		<span class="status">On the Elgato Marketplace</span>
+		<div class="title"><img src="assets/icons/actively-playing.png" alt=""><h3>ActivelyPlaying</h3><span class="price">Free</span></div>
+		<p class="pitch">Puts the game you're playing on a key. Launch a game and the key shows its icon and name within seconds; quit and it goes back to idle.</p>
+		<ul class="points">
+			<li>Recognizes thousands of PC games, with a list that refreshes daily</li>
+			<li>Store artwork or the game's own icon, with or without the name</li>
+			<li>Add games it doesn't know, or ignore programs you don't want shown</li>
+			<li>No setup, accounts or Discord needed</li>
+		</ul>
+		<dl class="specs">
+			<div><dt>Works on</dt><dd>Windows</dd></div>
+			<div><dt>Needs</dt><dd>Stream Deck 7.6+</dd></div>
+			<div class="wide"><dt>Hardware</dt><dd class="chips"><span>Keys</span><span>Stream Deck + dials</span><span>Neo infobar</span></dd></div>
+			<div><dt>Languages</dt><dd>English</dd></div>
+			<div><dt>Version</dt><dd>1.0.3</dd></div>
+		</dl>
+		<div class="actions">
+			<a class="btn primary" href="https://marketplace.elgato.com/product/activelyplaying-ec356cf8-8fbe-4e2d-9734-3c28dcb97057"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2.5v8m0 0-3-3m3 3 3-3M3 13.5h10"/></svg>Get it free on the Marketplace</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/actively-playing/">Docs</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/actively-playing/PRIVACY.html">Privacy</a>
+		</div>
+	</div>
+</article>
+
+<!-- ============ In review ============ -->
+
+<article class="plugin" id="repo-watch" data-state="review">
+	<div class="media">
+		<a class="shot" href="https://fadingtojosh.github.io/streamdeck-plugins/repo-watch/demo/"><img src="assets/cards/repo-watch.jpg" alt="Repo Watch: keys showing failed CI, issues, commits and a 100-star milestone" loading="lazy" width="1200" height="600"></a>
+		<p class="try">▶ <a href="https://fadingtojosh.github.io/streamdeck-plugins/repo-watch/demo/">Try the demo in your browser</a></p>
+	</div>
+	<div class="info">
+		<span class="status review">In review at Elgato</span>
+		<div class="title"><img src="assets/icons/repo-watch.png" alt=""><h3>Repo Watch</h3></div>
+		<p class="pitch">Lights up when a GitHub repository you follow has something new you haven't seen: failed CI, a review request, a new PR or issue, a release, or new commits.</p>
+		<ul class="points">
+			<li>Press to open the most urgent change, hold to mark it seen</li>
+			<li>Choose per repo what it alerts on</li>
+			<li>Star counts with "+N" flashes and milestone celebrations</li>
+			<li>Optional read-only token, with a guide in 9 languages</li>
+		</ul>
+		<dl class="specs">
+			<div><dt>Works on</dt><dd>Windows, macOS</dd></div>
+			<div><dt>Needs</dt><dd>Stream Deck 7.6+</dd></div>
+			<div class="wide"><dt>Hardware</dt><dd class="chips"><span>Keys</span><span>Stream Deck + dials</span><span>Neo infobar</span></dd></div>
+			<div><dt>Talks to</dt><dd>GitHub's API only</dd></div>
+			<div><dt>Version</dt><dd>1.0.0</dd></div>
+		</dl>
+		<div class="actions">
+			<span class="btn waiting">Marketplace link once approved</span>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/repo-watch/">Docs and token guide</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/repo-watch/PRIVACY.html">Privacy</a>
+		</div>
+	</div>
+</article>
+
+<article class="plugin" id="free-game-drops" data-state="review">
+	<div class="media">
+		<a class="shot" href="https://fadingtojosh.github.io/streamdeck-plugins/free-game-drops/demo/"><img src="assets/cards/free-game-drops.jpg" alt="Free Game Drops: one lit key showing a free game's cover art and time left" loading="lazy" width="1200" height="600"></a>
+		<p class="try">▶ <a href="https://fadingtojosh.github.io/streamdeck-plugins/free-game-drops/demo/">See the demo in your browser</a></p>
+	</div>
+	<div class="info">
+		<span class="status review">In review at Elgato</span>
+		<div class="title"><img src="assets/icons/free-game-drops.png" alt=""><h3>Free Game Drops</h3></div>
+		<p class="pitch">Never forget a weekly free game. The key lights up with the cover art of each giveaway you haven't claimed, with the time left to grab it.</p>
+		<ul class="points">
+			<li>Press to open each game's checkout page; you click Place Order yourself</li>
+			<li>Counts down to the next drop once everything is claimed</li>
+			<li>Skip free-to-play promos, set a minimum price, add mobile giveaways</li>
+			<li>No account or password, and nothing is claimed for you</li>
+		</ul>
+		<dl class="specs">
+			<div><dt>Works on</dt><dd>Windows, macOS</dd></div>
+			<div><dt>Needs</dt><dd>Stream Deck 7.6+</dd></div>
+			<div class="wide"><dt>Hardware</dt><dd class="chips"><span>Keys</span><span>Stream Deck + dials</span><span>Neo infobar</span></dd></div>
+			<div><dt>Store</dt><dd>Epic Games Store giveaways</dd></div>
+			<div><dt>Version</dt><dd>1.1.0</dd></div>
+		</dl>
+		<div class="actions">
+			<span class="btn waiting">Marketplace link once approved</span>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/free-game-drops/">Docs</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/free-game-drops/PRIVACY.html">Privacy</a>
+		</div>
+	</div>
+</article>
+
+<!-- ============ GitHub only ============ -->
+
+<section id="twitchpoint" data-state="gh">
+	<div class="gh-row">
+		<img src="assets/icons/twitchpoint.png" alt="">
+		<div>
+			<span class="status gh">GitHub only, not on the Marketplace</span>
+			<h3>Twitchpoint</h3>
+			<p>Six keys that show what your Twitchpoint instance is farming: the channel, drop progress, the next drop and the campaign ETA.</p>
+		</div>
+		<div class="actions">
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/twitchpoint/demo/">Demo</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/twitchpoint/">Docs</a>
+			<a class="btn" href="https://github.com/FadingToJosh/twitchpoint/tree/main/streamdeck">Source</a>
+		</div>
+	</div>
+</section>
+
+</main>
+
+<section class="help" id="help">
+	<a href="https://github.com/FadingToJosh/streamdeck-plugins/issues/new?template=bug_report.yml"><b>Found a bug?</b><span>Open a bug report and pick the plugin. Never paste tokens or passwords.</span></a>
+	<a href="https://github.com/FadingToJosh/streamdeck-plugins/issues/new?template=feature_request.yml"><b>Idea or question?</b><span>Open a feature request or ask a question.</span></a>
+	<a href="https://github.com/FadingToJosh/streamdeck-plugins/issues"><b>Known issues</b><span>Search open issues before you file a new one.</span></a>
+</section>
+
+<footer>
+	<p>These are independent projects, not affiliated with or endorsed by Elgato or any service they connect to. Epic Games Store is a trademark of Epic Games, Inc.; GitHub is a trademark of GitHub, Inc.</p>
+	<p><a href="https://marketplace.elgato.com/@fadingtojosh">FadingToJosh on the Elgato Marketplace</a> · <a href="https://github.com/FadingToJosh/streamdeck-plugins">This site on GitHub</a></p>
+</footer>
+
+</div>
+<script>
+(() => {
+	const buttons = document.querySelectorAll('.filters button');
+	const items = document.querySelectorAll('[data-state]');
+	buttons.forEach(b => b.addEventListener('click', () => {
+		const f = b.dataset.filter;
+		buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+		items.forEach(el => el.classList.toggle('is-hidden', f !== 'all' && el.dataset.state !== f));
+	}));
+})();
+</script>
+</body>
+</html>
