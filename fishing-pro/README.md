@@ -6,6 +6,21 @@ The full version of [Fishing](../fishing/README.md): 28 fish, a rare variant of 
 
 **Try it in your browser:** [interactive demo](https://fadingtojosh.github.io/streamdeck-plugins/fishing-pro/demo/) (a simulation that runs the plugin's real game and OBS overlay, with pretend chat).
 
+## Setup
+
+1. **Install** Fishing Pro from the [Elgato Marketplace](https://marketplace.elgato.com/product/fishing-pro-4fab8286-85f8-4e17-bb5e-224b6e723afb). It appears as **Fishing Pro** in the Stream Deck app's action list. Needs Windows 10+ and Stream Deck 7.6+.
+2. **Place the keys.** For two-key play, put **Fishing Spot** (the water) and **Fishing Rod** side by side. Or drag **Fishing** onto one key for the whole game on a single key.
+3. **Play.** Press to cast, wait for **BITE!**, then press again to reel in. Hold any fishing key to open the tackle box.
+4. **Optional keys.** Add **Fishing Stats** (collection, rod progress, biggest catch) and **Leaderboard** (puts your top chat anglers on stream). On a Stream Deck Neo, drag **Fishing Status** onto the [infobar](#stream-deck-neo-infobar).
+
+That's all you need to play. The rest is for streaming:
+
+5. **OBS overlay.** Open any Fishing Pro key's settings, click **Copy link**, and add it to OBS as a 1920 × 1080 Browser source. Details: [OBS overlay](#obs-overlay).
+6. **Twitch chat.** Under **Streamer settings**, enter your channel name and tick **Let Twitch chat fish**. No login needed. Details: [Twitch](#twitch).
+7. **YouTube and Kick chat** go through Streamer.bot: [YouTube and Kick setup](#youtube-and-kick-via-streamerbot).
+8. **Set your stream delay** so chat's `!reel` lines up with what viewers see: [Stream delay](#stream-delay).
+9. **Language** follows Stream Deck by default. Pick another under **Language**: [Languages](#languages).
+
 ## What's new over Fishing
 
 - **28 fish**: adds Golden Shiner, Rock Bass, Smallmouth Bass, Tiger Trout, Bowfin, Paddlefish and Arapaima.
