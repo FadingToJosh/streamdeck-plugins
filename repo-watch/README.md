@@ -14,7 +14,7 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 
 ## Creating a read-only token
 
-A token is optional for public repos and required for private ones and for review request alerts. Without one, the plugin checks less often to stay inside GitHub's limit of 60 requests an hour. The guide explains how to make a fine-grained, read-only one:
+A token is optional for public repos and required for private ones and for review request alerts. Without one, the plugin checks less often to stay inside GitHub's limit of 60 requests an hour. The token is stored unencrypted in Stream Deck's settings on your computer (see the [privacy policy](PRIVACY.md)), so make it fine-grained, read-only, limited to the repos you track, and expiring. The guide shows how, and what to do if your organization blocks fine-grained tokens:
 
 [English](token-guide/en.md) · [Deutsch](token-guide/de.md) · [Español](token-guide/es.md) · [Français](token-guide/fr.md) · [日本語](token-guide/ja.md) · [한국어](token-guide/ko.md) · [Português](token-guide/pt.md) · [Русский](token-guide/ru.md) · [简体中文](token-guide/zh_CN.md)
 
