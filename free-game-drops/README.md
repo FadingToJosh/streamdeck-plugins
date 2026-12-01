@@ -17,7 +17,7 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 1. **Install** Free Game Drops from the Elgato Marketplace. Needs Windows 10+ or macOS 12+, and Stream Deck 7.6+.
 2. **Place it.** Drag **Free Games** onto a key. It also works on a [Stream Deck + dial](#stream-deck--dials) and the [Neo infobar](#stream-deck-neo-infobar).
 3. **Set your store country** in the key's settings if it isn't your Epic account's country, since giveaways and prices can differ by region.
-4. **Optional:** add mobile giveaways, skip free-to-play promos, or set a minimum normal price. See [Settings](#settings).
+4. **Optional:** skip free-to-play promos, set a minimum normal price, or turn off review scores. See [Settings](#settings).
 5. **Claim.** When the key lights up, press it. Each game's checkout page opens in your browser, where you click **Place Order** yourself.
 
 There's no account or password to enter.
@@ -31,7 +31,7 @@ There's no account or password to enter.
 
 | Key | Meaning |
 | --- | --- |
-| Cover art, red stripe, `FREE 1/2` + time left | Free games you haven't claimed. With more than one, the key rotates every 4 seconds. `(A)` or `(iOS)` marks a mobile giveaway. |
+| Cover art, red stripe, `FREE 1/2` + time left | Free games you haven't claimed. With more than one, the key rotates every 4 seconds. |
 | Next game's art dimmed, green stripe, `✓ next` + countdown | Everything is claimed. The countdown shows days while 2 or more days remain, hours under 2 days, and hours and minutes under 2 hours. |
 | Grey `?` | The store couldn't be reached. Pressing opens the free games page. |
 
@@ -59,9 +59,8 @@ Drag Free Games onto the Neo's infobar. It shows how many games are left to clai
 ## Settings
 
 - **When pressed, open:** the checkout page or the store page.
-- **Mobile freebies:** Off, Android, iOS, or both.
 - **Skip free-to-play promos:** hides "giveaways" of games that are always free.
-- **Show review score:** a badge in the corner of each game's art. A coloured number is the critic average shown on the game's Epic store page (from OpenCritic): green 75 and up, yellow 60 to 74, red below 60. If critics haven't scored it, you see Epic's player rating instead, like ★4.8.
+- **Show review score:** a badge in the corner of each game's art with the percentage of positive Steam user reviews: green 80 and up, light green 70 to 79, yellow 40 to 69, red below 40. Games that aren't on Steam under the same name, or have fewer than 10 reviews, show no badge.
 - **Only games normally priced at least:** hides giveaways of games below a normal price you choose.
 - **Ignore:** tick any game in the "Right now" list to hide it.
 - **Store country:** the country your Epic account is set to. Giveaways and prices can differ by region.

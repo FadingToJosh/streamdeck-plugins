@@ -144,12 +144,11 @@ function setKey(state) {
   if (state.score) k.insertAdjacentHTML("beforeend", scoreHtml(state.score));
   if (!state.art) k.style.background = "#17171c";
 }
-// Review score badge: critic average (green 75+, yellow 60-74, red below) or player stars.
+// Review score badge: % positive Steam user reviews (green 80+, light green 70-79, yellow 40-69, red below).
 function scoreHtml(sc) {
-  if (typeof sc === "number") return `<div class="score" style="background:${sc >= 75 ? "#3ccf6e" : sc >= 60 ? "#f2c037" : "#ff5a5f"}">${sc}</div>`;
-  return `<div class="score stars">★${sc}</div>`;
+  return `<div class="score" style="background:${sc >= 80 ? "#3ccf6e" : sc >= 70 ? "#a8d44a" : sc >= 40 ? "#f2c037" : "#ff5a5f"}">${sc}</div>`;
 }
-const SCORE = { lantern: 79, orchard: "4.6", ferry: 88, keep: "4.3" };
+const SCORE = { lantern: 92, orchard: 74, ferry: 88, keep: 81 };
 const cap = (t) => (document.getElementById("cap").textContent = t);
 const head = (t) => (document.getElementById("head").textContent = t);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -208,9 +207,9 @@ const FRAMES = {
   rotate2: () => { head("Rotates through every freebie"); setKey({ art: GAMES.orchard.art, score: SCORE.orchard, badge: "#e0141e", title: "FREE 2/2\n2d left" }); cap("Two games this week? The key cycles through both, every 4 seconds."); },
   mobile: () => { head("PC and mobile giveaways"); setKey({ art: GAMES.keep.art, score: SCORE.keep, badge: "#e0141e", title: "FREE (A)\n31h left" }); cap("Turn on Android or iOS freebies, or leave them off. Your call."); },
   claimed: () => { head("Counts down to the next drop"); setKey({ art: GAMES.ferry.art, score: SCORE.ferry, badge: "#2bb24c", dim: true, title: "✓ next\n3d" }); cap("All claimed? It shows next week's game and how long until it unlocks."); },
-  score: () => { head("See if it's worth it"); setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Each game shows its critic average, or the player rating when critics haven't scored it."); },
+  score: () => { head("See if it's worth it"); setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Each game shows how many Steam players recommend it."); },
   dial: () => { head("Turn the dial to browse"); show("plus"); setDial(DIAL.a); cap("On Stream Deck +, turn the dial to flip through free games. Press or tap to open one."); },
-  neo: () => { head("Stream Deck Neo infobar"); show("neo"); setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · critics 79 · 2d left" }); cap("On Stream Deck Neo, the infobar shows what's left to claim, or the next drop."); },
+  neo: () => { head("Stream Deck Neo infobar"); show("neo"); setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · Steam 92% · 2d left" }); cap("On Stream Deck Neo, the infobar shows what's left to claim, or the next drop."); },
 };
 
 async function run() {
@@ -232,7 +231,7 @@ async function run() {
     cap("The key lights up with the cover art of each unclaimed game…");
     await wait(2400);
     setKey({ art: GAMES.orchard.art, score: SCORE.orchard, badge: "#e0141e", title: "FREE 2/2\n7d left" });
-    cap("…and rotates between them, with a critic score or player rating on each.");
+    cap("…and rotates between them, each with its Steam review score.");
     await wait(2400);
   }
   // 2. Press
@@ -269,7 +268,7 @@ async function run() {
   await wait(2600);
   show("neo");
   head("Stream Deck Neo infobar");
-  setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · critics 79 · 2d left" });
+  setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · Steam 92% · 2d left" });
   cap("On Stream Deck Neo, the infobar shows what's left to claim…");
   await wait(2600);
   setNeo({ art: GAMES.ferry.art, dim: true, l1: "✓ All claimed", l2: "Next drop in 3d" });
@@ -282,7 +281,7 @@ async function run() {
   cap("Times come from the store's own UTC end dates, so daylight saving and time zones just work.");
   await wait(3500);
   head("Free Game Drops");
-  cap("Works on keys, Stream Deck + dials and the Neo infobar. Filters for free-to-play promos, a minimum normal price, and an ignore list. Optional mobile freebies.");
+  cap("Works on keys, Stream Deck + dials and the Neo infobar. Filters for free-to-play promos, a minimum normal price, and an ignore list.");
   await wait(4000);
   if (!params.has("record")) run();
 }
