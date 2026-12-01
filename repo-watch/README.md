@@ -6,6 +6,16 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 
 **Try it in your browser:** [interactive demo](https://fadingtojosh.github.io/streamdeck-plugins/repo-watch/demo/) (a simulation that uses the plugin's real key drawing).
 
+## Setup
+
+1. **Install** Repo Watch from the Elgato Marketplace. Needs Windows 10+ or macOS 12+, and Stream Deck 7.6+.
+2. **Add a Repo Tracker key** for each repository you want to follow, and enter the repository in its settings. Everything already in the repo counts as seen, so only changes after you add it light up the key.
+3. **Choose the alerts** for that repo: failed CI, review requests, new PRs, new issues, releases and commits.
+4. **Optional: add a token.** Public repos work without one, but they're checked less often. Private repos and review request alerts need a read-only token. See [Creating a read-only token](#creating-a-read-only-token).
+5. **Optional: add an Update Alert key**, dial or Neo infobar to count every repo with something new and cycle through them.
+
+Then press a lit key to open what changed, and hold it to mark it seen. See the [Quick reference](#quick-reference).
+
 ## Get help
 
 - **Something isn't working?** [Open a bug report](https://github.com/FadingToJosh/streamdeck-plugins/issues/new?template=bug_report.yml). Check [existing Repo Watch issues](https://github.com/FadingToJosh/streamdeck-plugins/issues?q=is%3Aissue+%22Repo+Watch%22) first.
