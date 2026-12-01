@@ -33,6 +33,7 @@ There's no account or password to enter.
 | --- | --- |
 | Cover art, red stripe, `FREE 1/2` + time left | Free games you haven't claimed. With more than one, the key rotates every 4 seconds. |
 | Next game's art dimmed, green stripe, `✓ next` + countdown | Everything is claimed. The countdown shows days while 2 or more days remain, hours under 2 days, and hours and minutes under 2 hours. |
+| Coloured number in the top-right corner | The percentage of Steam user reviews that are positive. Green 80+, light green 70 to 79, yellow 40 to 69, red below 40. |
 | Grey `?` | The store couldn't be reached. Pressing opens the free games page. |
 
 **Press** opens the checkout page (or the store page, if you choose that in settings) for every unclaimed game, and marks them claimed.
@@ -75,4 +76,4 @@ The plugin collects no data and needs no login. It talks only to Epic's public s
 
 ---
 
-Free Game Drops is an independent project. It is not affiliated with or endorsed by Epic Games, Inc. or Elgato. Epic Games and Epic Games Store are trademarks of Epic Games, Inc.
+Free Game Drops is an independent project. It is not affiliated with or endorsed by Epic Games, Inc. or Elgato. Epic Games and Epic Games Store are trademarks of Epic Games, Inc. Steam is a trademark of Valve Corporation; review scores come from Steam user reviews.
