@@ -23,6 +23,16 @@
   .seg .score { font-size:calc(var(--s) * 11px); right:auto; left:calc(var(--s) * 48px); top:calc(var(--s) * 17px); }
   .key.star { outline:3px solid #fff4; outline-offset:3px; }
   .key.press { transform:scale(.94); transition:transform .08s; }
+  .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 28px; max-width:1100px; font-size:clamp(13px,1.5vw,19px); color:var(--muted); }
+  .legend span { display:flex; align-items:center; gap:10px; padding:6px 14px; border-radius:999px; background:#ffffff08; box-shadow:inset 0 0 0 1px #ffffff14; transition:opacity .3s, box-shadow .3s, color .3s; }
+  .legend b { color:var(--ink); font-weight:700; }
+  @media (min-width:700px){ .legend span { white-space:nowrap; } }
+  @media (max-width:520px){ .legend { flex-direction:column; gap:8px; } .legend span { border-radius:12px; } .note { position:static !important; } }
+  .legend .sw { width:34px; height:8px; border-radius:2px; flex:none; }
+  .legend .sw.red { background:var(--red); } .legend .sw.green { background:var(--green); }
+  body[data-state] .legend span { opacity:.45; }
+  body[data-state="red"] .legend .l-red, body[data-state="green"] .legend .l-green { opacity:1; color:var(--ink); box-shadow:inset 0 0 0 2px #ffffff40; }
+  body.rec .legend { font-size:24px; }
   .note { position:fixed; left:16px; bottom:12px; color:#6d6f7d; font-size:12px; }
   .browser { position:fixed; right:24px; top:24px; width:min(380px,40vw); background:#fff; color:#111; border-radius:10px; box-shadow:0 20px 60px #000a; overflow:hidden; opacity:0; transform:translateY(-12px); transition:all .35s; }
   .browser.show { opacity:1; transform:none; }
@@ -79,6 +89,7 @@
     <svg class="logo" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b45"/><stop offset="1" stop-color="#8a0a12"/></linearGradient></defs><rect width="256" height="256" rx="48" fill="url(#g)"/><g transform="translate(48 40) scale(6.6)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M3 7h18v4H3z M12 7v14 M12 7c-1.5-3-5.5-4-6-1.5S9 7 12 7z M12 7c1.5-3 5.5-4 6-1.5S15 7 12 7z"/></g></svg>
     <h1>Free Game Drops</h1>
     <p>A Stream Deck key, dial and Neo infobar for Epic Games Store giveaways.</p>
+    <p><b style="color:#ff5a61">Red</b> means there's a free game you haven't claimed. <b style="color:#3ccf6e">Green ✓</b> means you're all set until the next drop.</p>
     <p style="font-size:clamp(12px,1.3vw,16px)">Simulation: game titles and cover art are made-up placeholders, and time is sped up.</p>
   </div>
 
@@ -92,6 +103,7 @@
     <div class="nkeys"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     <div class="nrow"><div class="tp"></div><div class="ibar"><div class="nart"></div><div class="n1"></div><div class="n2"></div></div><div class="tp"></div></div>
   </div>
+  <div class="legend" id="legend"><span class="l-red"><i class="sw red"></i><b>Red bar, "FREE"</b> free now and not claimed yet</span><span class="l-green"><i class="sw green"></i><b>Green bar, "✓"</b> all claimed: shows next week's game</span></div>
   <div class="caption" id="cap"></div>
   <div class="browser" id="browser"><div class="bar">store checkout</div><div class="body"><div class="thumb" id="bthumb"></div><div><div id="btitle" style="font-weight:700"></div><div style="font-size:13px;color:#666">Price: Free</div><div class="btn">Place Order</div></div></div></div>
   <div class="note">Not affiliated with or endorsed by Epic Games, Inc.</div>
@@ -133,7 +145,14 @@ for (let i = 0; i < 15; i++) {
   keys.push(k);
 }
 const STAR = 7;
+const RED = "#e0141e", GREEN = "#2bb24c";
+function legendState(badge) {
+  if (badge === RED) document.body.dataset.state = "red";
+  else if (badge === GREEN) document.body.dataset.state = "green";
+  else delete document.body.dataset.state;
+}
 function setKey(state) {
+  legendState(state.badge);
   const k = keys[STAR];
   k.className = "key star";
   k.innerHTML = `<div class="art"></div><div class="shade"></div><div class="stripe"></div><div class="title"></div>`;
@@ -170,6 +189,7 @@ function show(which) {
 }
 let dialTurn = 0;
 function setDial(st) {
+  legendState(st.badge);
   const seg = document.getElementById("seg");
   seg.querySelector(".sstripe").style.background = st.badge;
   seg.querySelector(".sart").style.backgroundImage = st.art;
@@ -187,6 +207,7 @@ function turn(ticks) {
   document.getElementById("dial").style.transform = `rotate(${dialTurn}deg)`;
 }
 function setNeo(st) {
+  legendState(st.dim ? GREEN : RED);
   const n = document.getElementById("neo");
   n.querySelector(".nart").style.backgroundImage = st.art;
   n.querySelector(".nart").style.filter = st.dim ? "brightness(.55) saturate(.7)" : "none";
@@ -236,6 +257,7 @@ async function run() {
   }
   // 2. Press
   head("One press to claim");
+  setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n7d left" });
   cap("Press it: each game's checkout page opens. You click Place Order yourself, with no bots and no stored password.");
   await press(GAMES.lantern);
   await wait(3200);
