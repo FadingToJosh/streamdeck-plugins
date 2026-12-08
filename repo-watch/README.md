@@ -8,7 +8,7 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 
 ## Setup
 
-1. **Install** Repo Watch from the Elgato Marketplace. Needs Windows 10+ or macOS 12+, and Stream Deck 7.6+. Its actions are in the **Repo Watch** category.
+1. **Install** Repo Watch from the [Elgato Marketplace](https://marketplace.elgato.com/product/repo-watch-cff997bb-5b9d-49e8-9189-a388d11728e0). It's free. Needs Windows 10+ or macOS 12+, and Stream Deck 7.6+. Its actions are in the **Repo Watch** category.
 2. **Drag Repo Tracker onto a key** (or a Stream Deck + dial) for each repository you want to follow.
 3. **Pick the repo.** In the key's settings, type it into **Tracked repos** as `owner/repo` and click **Add**. A full github.com link works too. The new repo is selected under **This key → Repository**. Everything already in the repo counts as seen, so only changes after you add it light up the key.
 4. **Choose the alerts** under **Alert on**: Commits, Releases, New issues, New PRs, Failed CI, Review requests and Stars. All of them are on for a new repo.
