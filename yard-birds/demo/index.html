@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yard Birds demo: Stream Deck keys for your bird station</title>
+<style>
+:root { --k: 96px; --bg:#0f1114; --fg:#eef0f3; --muted:#9aa0aa; --line:#2a2e35; --ok:#2bb24c; --gold:#f5b400; --blue:#1d6fd6; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif; }
+.wrap { max-width:1100px; margin:0 auto; padding:24px 18px 60px; }
+h1 { font-size:26px; margin:0 0 4px; } .lede { color:var(--muted); margin:0 0 18px; max-width:760px; }
+.note { font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin:0 0 18px; }
+.row { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+h2 { font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:26px 0 10px; }
+#deck { display:grid; grid-template-columns:repeat(5, var(--k)); gap:12px; padding:18px; background:#1a1c21; border-radius:22px; box-shadow:inset 0 0 0 2px #2c2f36; }
+.key { position:relative; width:var(--k); height:var(--k); border-radius:14%; overflow:hidden; background:#060608; cursor:pointer; user-select:none; }
+.key.idle { background:linear-gradient(160deg,#141519,#060608); cursor:default; }
+.key img.ph { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.key .shade { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 55%, rgba(0,0,0,.78)); }
+.key .stripe { position:absolute; left:0; right:0; top:0; height:5.5%; }
+.key .t { position:absolute; left:0; right:0; bottom:5%; text-align:center; font-weight:600; font-size:calc(var(--k) * .105); line-height:1.15; color:#fff; text-shadow:0 1px 2px #000, 0 0 3px #000; white-space:pre-line; }
+.key .badge { position:absolute; top:10%; right:6%; background:var(--blue); color:#fff; font:700 calc(var(--k)*.12)/1 ui-monospace, Consolas, monospace; padding:3% 6%; border-radius:6px; }
+.key .badge.new { left:6%; right:auto; background:var(--gold); color:#1a1a1a; }
+.key .card { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; }
+.key .card .top { font-weight:700; letter-spacing:.06em; font-size:calc(var(--k)*.12); color:#c9cbd3; }
+.key .card .big { font-weight:800; font-size:calc(var(--k)*.38); line-height:1.05; }
+.key .card .lines { font-weight:600; font-size:calc(var(--k)*.115); color:#c9cbd3; line-height:1.25; }
+.key.press { transform:scale(.94); transition:transform .08s; }
+#plus { --s: .9; background:#1a1c21; border-radius:22px; padding:18px; box-shadow:inset 0 0 0 2px #2c2f36; }
+.strip { display:grid; grid-template-columns:repeat(4, 200px); gap:2px; background:#000; border-radius:8px; overflow:hidden; transform:scale(var(--s)); transform-origin:0 0; width:806px; height:100px; }
+.seg { position:relative; width:200px; height:100px; background:#101215; overflow:hidden; cursor:pointer; }
+.seg .sp { position:absolute; left:0; top:0; width:200px; height:4px; }
+.seg .art { position:absolute; left:4px; top:14px; width:76px; height:76px; border-radius:6px; overflow:hidden; background:#23412f; }
+.seg .art img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.seg .art .num { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:34px; line-height:1; color:#fff; }
+.seg .l1 { position:absolute; left:86px; top:10px; width:112px; font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.seg .l2 { position:absolute; left:86px; top:33px; width:112px; font-size:12px; color:#a6a8b3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.seg .l3 { position:absolute; left:86px; top:50px; width:112px; font-weight:800; font-size:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.seg .l4 { position:absolute; left:86px; top:80px; width:112px; font-size:11px; color:#8a8c99; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dials { display:grid; grid-template-columns:repeat(4, 200px); gap:2px; margin-top:12px; transform:scale(var(--s)); transform-origin:0 0; width:806px; }
+.dial { justify-self:center; display:flex; gap:6px; }
+.dial button { background:#2a2d34; color:#eee; border:1px solid #3a3e47; border-radius:999px; width:38px; height:38px; font-size:16px; cursor:pointer; }
+#neo { --s:1; background:#1a1c21; border-radius:22px; padding:18px; box-shadow:inset 0 0 0 2px #2c2f36; }
+.nkeys, .nrow { display:none; }
+.ibar { position:relative; width:302px; height:65px; background:#000; border-radius:6px; overflow:hidden; }
+.ibar .art { position:absolute; left:3px; top:3px; width:59px; height:59px; border-radius:4px; overflow:hidden; background:#23412f; }
+.ibar .art img { width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.ibar .l1 { position:absolute; left:70px; top:6px; right:6px; font-weight:700; font-size:20px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ibar .l2 { position:absolute; left:70px; top:35px; right:6px; font-size:16px; color:#c8c9d1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ctl { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 0; }
+.ctl button { background:#2f8f4e; color:#fff; border:0; border-radius:8px; padding:8px 14px; font:inherit; font-weight:600; cursor:pointer; }
+.ctl button.sec { background:#2a2d34; }
+table { border-collapse:collapse; margin-top:8px; font-size:14px; } td, th { border-bottom:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; } th { color:var(--muted); font-weight:600; }
+#log { font:12px/1.5 ui-monospace, Consolas, monospace; color:var(--muted); max-height:140px; overflow:auto; margin-top:10px; }
+a { color:#8fc3ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Yard Birds demo</h1>
+  <p class="lede">What your Stream Deck shows when your BirdNET-Pi or BirdNET-Go station hears a bird. Click keys and turn the dials. A new bird arrives every few seconds.</p>
+  <p class="note">This is a simulation. The birds are simple placeholder drawings and time is sped up. On your deck, Yard Birds shows the photos your own station picked, and real times.</p>
+
+  <h2>Stream Deck keys</h2>
+  <div class="row">
+    <div id="deck"></div>
+    <div style="max-width:420px">
+      <table>
+        <tr><th>Key</th><th>Shows</th></tr>
+        <tr><td>Latest Bird</td><td>The last bird heard, when, and how sure the station was. Gold <b>NEW</b> for a species never heard here before; a green bar for a species' first call of the day. Press opens it on your station.</td></tr>
+        <tr><td>Today's Birds</td><td>Every species heard today with its count. Press for the next one.</td></tr>
+        <tr><td>Bird Count</td><td>Species today, detections today, last hour, or all-time species.</td></tr>
+      </table>
+      <div class="ctl"><button id="bird">A bird calls</button><button id="lifer" class="sec">A brand-new species</button><button id="pause" class="sec">Pause</button></div>
+      <div id="log"></div>
+    </div>
+  </div>
+
+  <h2>Stream Deck + dials</h2>
+  <div id="plus">
+    <div class="strip">
+      <div class="seg" id="seg" data-i="0"></div><div class="seg" data-i="1"></div><div class="seg" data-i="2"></div><div class="seg" data-i="3"></div>
+    </div>
+    <div class="dials">
+      <div class="dial" data-i="0"><button data-d="-1">⟲</button><button data-d="0">●</button><button data-d="1">⟳</button></div>
+      <div class="dial" data-i="1"><button data-d="-1">⟲</button><button data-d="0">●</button><button data-d="1">⟳</button></div>
+      <div class="dial" data-i="2"><button data-d="-1">⟲</button><button data-d="0">●</button><button data-d="1">⟳</button></div>
+      <div class="dial" data-i="3"><button data-d="-1">⟲</button><button data-d="0">●</button><button data-d="1">⟳</button></div>
+    </div>
+  </div>
+
+  <h2>Stream Deck Neo infobar</h2>
+  <div id="neo"><div class="nkeys"></div><div class="nrow"></div><div class="ibar"><div class="art"></div><div class="l1"></div><div class="l2"></div></div></div>
+
+  <p style="margin-top:28px"><a href="../">Docs and setup</a> · <a href="../PRIVACY.html">Privacy</a></p>
+</div>
+<script>
+const module = { exports: {} };
+// Original placeholder bird drawings (flat vector, made for this project) used by tests, the demo and gallery images.
+// They are deliberately simple and are not real photos; the real plugin shows photos chosen by your own station.
+const LOOK = {
+  "Turdus migratorius": { back: "#5d5f66", belly: "#d9733a", head: "#2e2f33", beak: "#e8b730", sky: ["#bcd9ef", "#e9f3fa"] },
+  "Poecile atricapillus": { back: "#8b9096", belly: "#f1ead9", head: "#1d1d1f", cheek: "#ffffff", beak: "#2b2b2b", sky: ["#cfe3d1", "#eef6ee"] },
+  "Haemorhous mexicanus": { back: "#8a6f5a", belly: "#e2d3c2", head: "#c9353a", beak: "#9a8a7a", sky: ["#f3dcc5", "#fbf1e6"] },
+  "Junco hyemalis": { back: "#7d6a5c", belly: "#f4f2ee", head: "#3c3f45", beak: "#f0c9b4", sky: ["#d6dde8", "#f1f4f8"] },
+  "Colaptes auratus": { back: "#a38665", belly: "#efdcc4", head: "#9b8f84", beak: "#3a3330", spots: true, sky: ["#e7d8b7", "#f8f1e3"] },
+  "Cyanocitta stelleri": { back: "#2453a6", belly: "#3d6fc4", head: "#1a1c22", beak: "#151515", crest: true, sky: ["#c9dfc0", "#eef6ea"] },
+  "Psaltriparus minimus": { back: "#8d8a82", belly: "#d8d3c8", head: "#a08d74", beak: "#2b2b2b", small: true, sky: ["#d9e7f2", "#f3f8fc"] },
+  "Zenaida macroura": { back: "#a99380", belly: "#d7b9a3", head: "#b9a593", beak: "#3a3330", sky: ["#efe3d0", "#fbf6ee"] },
+};
+function birdSvg(sci, w = 480, h = 320) {
+  const L = LOOK[sci] || LOOK["Turdus migratorius"];
+  const s = L.small ? 0.8 : 1;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 480 320">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[0]}"/><stop offset="1" stop-color="${L.sky[1]}"/></linearGradient></defs>
+<rect width="480" height="320" fill="url(#sky)"/>
+<circle cx="390" cy="70" r="70" fill="#ffffff" opacity=".35"/>
+<path d="M0 262 C120 248 260 270 480 240 L480 258 C300 286 140 266 0 280z" fill="#6b4b35"/>
+<path d="M330 250 l40 -40 M350 248 l30 -10" stroke="#6b4b35" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="365" cy="205" rx="26" ry="12" fill="#5d8a4a" transform="rotate(-35 365 205)"/>
+<g transform="translate(240 170) scale(${s}) translate(-240 -170)">
+  <path d="M168 168 L96 206 L104 214 L176 186z" fill="${L.back}"/>
+  <path d="M168 168 L100 196 L176 186z" fill="#000" opacity=".15"/>
+  <ellipse cx="225" cy="168" rx="72" ry="52" fill="${L.back}"/>
+  <path d="M190 190 C215 236 285 230 300 180 C290 150 250 150 230 160 C205 170 192 178 190 190z" fill="${L.belly}"/>
+  ${L.spots ? '<g fill="#3a3330"><circle cx="240" cy="196" r="4"/><circle cx="262" cy="206" r="4"/><circle cx="252" cy="182" r="4"/><circle cx="276" cy="190" r="4"/><circle cx="228" cy="210" r="4"/></g>' : ""}
+  <path d="M175 150 C205 128 250 140 262 170 C235 182 200 178 175 150z" fill="#000" opacity=".18"/>
+  <circle cx="292" cy="122" r="38" fill="${L.head}"/>
+  ${L.crest ? `<path d="M268 98 L250 52 L292 90z" fill="${L.head}"/>` : ""}
+  ${L.cheek ? `<ellipse cx="296" cy="132" rx="20" ry="13" fill="${L.cheek}"/>` : ""}
+  <path d="M326 114 L356 124 L326 132z" fill="${L.beak}"/>
+  <circle cx="306" cy="114" r="6.5" fill="#111"/><circle cx="308" cy="112" r="2" fill="#fff"/>
+  <path d="M222 216 l-6 34 M246 218 l4 32" stroke="#6b5a4a" stroke-width="5" stroke-linecap="round"/>
+</g></svg>`;
+}
+module.exports = { LOOK, birdSvg };
+
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // repeatable
+const SP = [
+  ["Turdus migratorius", "American Robin", 10], ["Poecile atricapillus", "Black-capped Chickadee", 6], ["Haemorhous mexicanus", "House Finch", 5],
+  ["Junco hyemalis", "Dark-eyed Junco", 4], ["Colaptes auratus", "Northern Flicker", 2], ["Zenaida macroura", "Mourning Dove", 3], ["Psaltriparus minimus", "Bushtit", 2],
+];
+const LIFER = ["Cyanocitta stelleri", "Steller's Jay"];
+const pic = {}; const src = (sci) => (pic[sci] ||= "data:image/svg+xml;charset=utf8," + encodeURIComponent(birdSvg(sci)));
+const MIN = 60e3; let clock = new Date(); clock.setHours(9, 12, 0, 0); let t = clock.getTime();
+const rows = []; // newest first
+const known = new Set(SP.map((s) => s[0]));
+function add(sci, com, conf, ago) { rows.unshift({ sci, com, conf, ts: t - ago * MIN, isNew: !known.has(sci) && sci === LIFER[0] }); rows.sort((a, b) => b.ts - a.ts); }
+// morning so far
+[[0, 95], [1, 80], [0, 74], [2, 66], [3, 61], [0, 52], [1, 44], [0, 38], [2, 31], [5, 27], [0, 22], [1, 15], [3, 11], [0, 6]].forEach(([i, a]) => add(SP[i][0], SP[i][1], 0.7 + rnd() * 0.27, a));
+const today = () => { const m = new Map(); for (const r of rows) { const s = m.get(r.sci) || { ...r, count: 0, first: r.ts }; s.count++; s.first = Math.min(s.first, r.ts); if (!m.has(r.sci)) m.set(r.sci, s); } return [...m.values()]; };
+const hhmm = (ts) => new Date(ts).toTimeString().slice(0, 5);
+const ago = (ts) => { const m = Math.floor((t - ts) / MIN); return m < 1 ? "just now" : m < 60 ? `${m}m ago` : `${Math.floor(m / 60)}h ${m % 60}m ago`; };
+const wrap = (s, n = 11) => { const out = []; let c = ""; for (const w of s.split(" ")) { if (!c) c = w; else if ((c + " " + w).length <= n) c += " " + w; else { out.push(c); c = w; } } if (c) out.push(c); return out.slice(0, 2); };
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+function hl(r) { if (!r) return null; if (r.isNew) return "var(--gold)"; const s = today().find((x) => x.sci === r.sci); return s && s.count === 1 && t - r.ts < 30 * MIN ? "var(--ok)" : null; }
+
+const KEYS = [
+  { kind: "idle" }, { kind: "today", sort: "recent" }, { kind: "count", big: "hour" }, { kind: "count", big: "lifetime" }, { kind: "idle" },
+  { kind: "idle" }, { kind: "today", sort: "count" }, { kind: "latest" }, { kind: "count", big: "species" }, { kind: "idle" },
+  { kind: "idle" }, { kind: "idle" }, { kind: "count", big: "detections" }, { kind: "idle" }, { kind: "idle" },
+];
+const deck = document.getElementById("deck");
+KEYS.forEach((k, i) => { const el = document.createElement("div"); el.className = "key" + (k.kind === "idle" ? " idle" : ""); el.dataset.i = i; k.idx = 0; k.el = el; deck.appendChild(el);
+  el.onclick = () => { if (k.kind === "idle") return; el.classList.add("press"); setTimeout(() => el.classList.remove("press"), 120); if (k.kind === "today") { k.idx++; render(); } else log(`(press) opens ${k.kind === "latest" ? rows[0].com + " on your station" : "today's detections on your station"}`); }; });
+const sorted = (sort) => { const l = today(); if (sort === "recent") l.sort((a, b) => b.ts - a.ts); else if (sort === "alpha") l.sort((a, b) => a.com.localeCompare(b.com)); else l.sort((a, b) => b.count - a.count || b.ts - a.ts); return l; };
+function countOf(big) { const l = today(); const v = { species: [l.length, "species"], detections: [rows.length, "detections"], hour: [rows.filter((r) => t - r.ts < 60 * MIN).length, "last hour"], lifetime: [known.size + (rows.some((r) => r.isNew) ? 1 : 0) + 31, "all-time sp."] }; return v[big]; }
+function keyHtml(k) {
+  if (k.kind === "idle") return "";
+  if (k.kind === "count") { const [n, label] = countOf(k.big); const l = today(); const extra = k.big === "species" ? `${rows.length} heard` : k.big === "detections" ? `${l.length} species` : `${l.length} sp today`; return `<div class="card" style="background:#1f3b2c"><div class="top">TODAY</div><div class="big">${n}</div><div class="lines">${esc(label)}<br>${esc(extra)}</div></div>`; }
+  if (k.kind === "latest") { const r = rows[0], c = hl(r); return `<img class="ph" src="${src(r.sci)}"><div class="shade"></div>${c ? `<div class="stripe" style="background:${c}"></div>` : ""}${r.isNew ? '<div class="badge new">NEW</div>' : ""}<div class="t">${esc(wrap(r.com).join("\n"))}\n${ago(r.ts).replace(" ago", "")} · ${Math.round(r.conf * 100)}%</div>`; }
+  const l = sorted(k.sort), s = l[k.idx % l.length];
+  return `<img class="ph" src="${src(s.sci)}"><div class="shade"></div>${s.isNew ? '<div class="stripe" style="background:var(--gold)"></div><div class="badge new">NEW</div>' : ""}<div class="badge">${s.count}</div><div class="t">${esc(wrap(s.com).join("\n"))}\n${(k.idx % l.length) + 1}/${l.length}</div>`;
+}
+const SEGS = [{ kind: "latest", idx: 0 }, { kind: "today", sort: "count", idx: 0 }, { kind: "count", big: "species" }, { kind: "today", sort: "alpha", idx: 0 }];
+function segHtml(s) {
+  if (s.kind === "latest") { const l = rows.slice(0, 50), r = l[((s.idx % l.length) + l.length) % l.length], c = hl(r) || "var(--ok)";
+    return `<div class="sp" style="background:${c}"></div><div class="art"><img src="${src(r.sci)}"></div><div class="l1">${esc(r.com)}</div><div class="l2">${hhmm(r.ts)} · ${Math.round(r.conf * 100)}%${r.isNew ? " · NEW" : ""}</div><div class="l3" style="color:${r.isNew ? "#ffd24a" : "#fff"}">${ago(r.ts)}</div><div class="l4">${(((s.idx % l.length) + l.length) % l.length) + 1} of ${l.length} · turn dial</div>`; }
+  if (s.kind === "count") { const order = ["species", "detections", "hour", "lifetime"]; const big = order[((s.n || 0) % 4 + 4) % 4]; const [n, label] = countOf(big);
+    return `<div class="sp" style="background:var(--ok)"></div><div class="art" style="background:#1f3b2c"><div class="num">${n}</div></div><div class="l1">Today</div><div class="l2">${today().length} species · ${rows.length} heard</div><div class="l3">${n} ${esc(label)}</div><div class="l4">${countOf("hour")[0]} last hour</div>`; }
+  const l = sorted(s.sort), i = ((s.idx % l.length) + l.length) % l.length, x = l[i];
+  return `<div class="sp" style="background:${x.isNew ? "var(--gold)" : "var(--blue)"}"></div><div class="art"><img src="${src(x.sci)}"></div><div class="l1">${esc(x.com)}</div><div class="l2">${hhmm(x.first)} – ${hhmm(x.ts)}</div><div class="l3">${x.count}×</div><div class="l4">${i + 1} of ${l.length} species</div>`;
+}
+document.querySelectorAll(".seg").forEach((el) => (el.onclick = () => log(`(tap) opens ${SEGS[el.dataset.i].kind === "count" ? "today's detections" : "this bird"} on your station`)));
+document.querySelectorAll(".dial button").forEach((b) => (b.onclick = () => { const s = SEGS[b.parentNode.dataset.i], d = +b.dataset.d; if (!d) return log("(press) opens it on your station"); if (s.kind === "count") s.n = (s.n || 0) + d; else s.idx += d; render(); }));
+function render() {
+  for (const k of KEYS) k.el.innerHTML = keyHtml(k);
+  document.querySelectorAll(".seg").forEach((el) => (el.innerHTML = segHtml(SEGS[el.dataset.i])));
+  const r = rows[0], ib = document.querySelector(".ibar");
+  ib.querySelector(".art").innerHTML = `<img src="${src(r.sci)}">`; ib.querySelector(".l1").textContent = (r.isNew ? "NEW! " : "") + r.com; ib.querySelector(".l2").textContent = `${ago(r.ts)} · ${Math.round(r.conf * 100)}%`;
+}
+const logEl = document.getElementById("log");
+function log(s) { logEl.innerHTML = `${hhmm(t)} ${esc(s)}<br>` + logEl.innerHTML; }
+function call(lifer = false) {
+  let sp; if (lifer) sp = LIFER; else { const tot = SP.reduce((a, s) => a + s[2], 0); let x = rnd() * tot; sp = SP.find((s) => (x -= s[2]) < 0) || SP[0]; }
+  t += (1 + Math.floor(rnd() * 4)) * MIN; add(sp[0], sp[1], 0.68 + rnd() * 0.3, 0); SEGS[0].idx = 0;
+  log(`${sp[1]} heard${lifer ? " (first time ever here)" : ""}`); render();
+}
+let paused = false;
+document.getElementById("bird").onclick = () => call(false);
+document.getElementById("lifer").onclick = () => call(true);
+document.getElementById("pause").onclick = (e) => { paused = !paused; e.target.textContent = paused ? "Resume" : "Pause"; };
+setInterval(() => { if (!paused && !window.__HW) call(false); }, 5000);
+setInterval(() => { if (!window.__HW) KEYS.filter((k) => k.kind === "today" && k.sort === "count").forEach((k) => { k.idx++; }); render(); }, 3000);
+render();
+</script>
+</body>
+</html>
