@@ -16,7 +16,7 @@ body:
     id: plugin
     attributes:
       label: Which plugin?
-      options: [Fishing, Fishing Pro, ActivelyPlaying, Twitchpoint, Repo Watch, Free Game Drops]
+      options: [Fishing, Fishing Pro, ActivelyPlaying, Twitchpoint, Repo Watch, Free Game Drops, Yard Birds]
     validations:
       required: true
   - type: input
@@ -49,6 +49,11 @@ body:
     attributes:
       label: "Repo Watch only: repo you're tracking (if public)"
       placeholder: owner/repo
+  - type: dropdown
+    id: station
+    attributes:
+      label: "Yard Birds only: which bird station?"
+      options: [Not using Yard Birds, BirdNET-Pi (Nachtzuster fork), BirdNET-Pi (original), BirdNET-Go, Other or not sure]
   - type: textarea
     id: logs
     attributes:

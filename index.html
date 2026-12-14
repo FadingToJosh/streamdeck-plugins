@@ -153,9 +153,10 @@ footer a { color: var(--muted); }
 	<div>
 		<p class="eyebrow">Stream Deck plugins</p>
 		<h1>Plugins for the things I wished my <em>Stream Deck</em> already did.</h1>
-		<p class="lede">Games to play between tasks, the game you're playing on a key, GitHub alerts, and free game reminders. Every plugin has a demo that runs in your browser, so you can try the keys before you install anything.</p>
+		<p class="lede">Games to play between tasks, the game you're playing on a key, GitHub alerts, free game reminders, and the birds in your yard. Every plugin has a demo that runs in your browser, so you can try the keys before you install anything.</p>
 		<ul class="tally">
 			<li><b>5</b> on the Elgato Marketplace</li>
+			<li><b>1</b> in testing</li>
 			<li><b>1</b> on GitHub</li>
 		</ul>
 	</div>
@@ -166,9 +167,10 @@ footer a { color: var(--muted); }
 			<a class="key" href="#actively-playing"><img src="assets/icons/actively-playing.png" alt=""><span>ActivelyPlaying</span></a>
 			<a class="key" href="#repo-watch"><img src="assets/icons/repo-watch.png" alt=""><span>Repo Watch</span></a>
 			<a class="key" href="#free-game-drops"><img src="assets/icons/free-game-drops.png" alt=""><span>Free Game Drops</span></a>
+			<a class="key gh" href="#yard-birds"><img src="assets/icons/yard-birds.png" alt=""><span>Yard Birds</span></a>
 			<a class="key gh" href="#twitchpoint"><img src="assets/icons/twitchpoint.png" alt=""><span>Twitchpoint</span></a>
 		</div>
-		<div class="legend"><span><i style="background:var(--ok)"></i>Marketplace</span><span><i style="background:var(--dim)"></i>GitHub only</span></div>
+		<div class="legend"><span><i style="background:var(--ok)"></i>Marketplace</span><span><i style="background:var(--dim)"></i>Not on the Marketplace yet</span></div>
 	</div>
 </section>
 
@@ -337,6 +339,41 @@ footer a { color: var(--muted); }
 	</div>
 </article>
 
+<!-- ============ Not submitted yet ============ -->
+
+<article class="plugin" id="yard-birds" data-state="soon">
+	<div class="media">
+		<a class="shot" href="https://fadingtojosh.github.io/streamdeck-plugins/yard-birds/demo/"><img src="assets/cards/yard-birds.jpg" alt="Yard Birds: Stream Deck keys showing the latest bird heard, today's species and counts" loading="lazy" width="1200" height="600"></a>
+		<p class="try">▶ <a href="https://fadingtojosh.github.io/streamdeck-plugins/yard-birds/demo/">Try the demo in your browser</a></p>
+	</div>
+	<div class="info">
+		<span class="status gh">In testing, not submitted yet</span>
+		<div class="title"><img src="assets/icons/yard-birds.png" alt=""><h3>Yard Birds</h3></div>
+		<p class="pitch">See what your BirdNET-Pi or BirdNET-Go station is hearing. The latest bird with its photo, every species heard today, and the day's counts.</p>
+		<ul class="points">
+			<li>Talks to your station directly: no MQTT broker, nothing to install on it</li>
+			<li>Gold NEW badge for a species heard for the first time ever</li>
+			<li>Green bar for each species' first call of the day</li>
+			<li>Today's species with counts, sorted by most heard, most recent or A to Z</li>
+			<li>Hide low-confidence detections from every key and count</li>
+		</ul>
+		<dl class="specs">
+			<div><dt>Works on</dt><dd>Windows, macOS</dd></div>
+			<div><dt>Needs</dt><dd>Stream Deck 7.6+</dd></div>
+			<div class="wide"><dt>Hardware</dt><dd class="chips"><span>Keys</span><span>Stream Deck + dials</span><span>Neo infobar</span></dd></div>
+			<div><dt>Talks to</dt><dd>Your BirdNET-Pi or BirdNET-Go station</dd></div>
+			<div><dt>Languages</dt><dd>English</dd></div>
+			<div><dt>Price</dt><dd>Free</dd></div>
+			<div><dt>Version</dt><dd>1.0.0</dd></div>
+		</dl>
+		<div class="actions">
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/yard-birds/demo/">Demo</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/yard-birds/">Docs</a>
+			<a class="btn" href="https://fadingtojosh.github.io/streamdeck-plugins/yard-birds/PRIVACY.html">Privacy</a>
+		</div>
+	</div>
+</article>
+
 <!-- ============ GitHub only ============ -->
 
 <section id="twitchpoint" data-state="gh">
@@ -364,7 +401,7 @@ footer a { color: var(--muted); }
 </section>
 
 <footer>
-	<p>These are independent projects, not affiliated with or endorsed by Elgato or any service they connect to. Epic Games Store is a trademark of Epic Games, Inc.; GitHub is a trademark of GitHub, Inc.</p>
+	<p>These are independent projects, not affiliated with or endorsed by Elgato or any service they connect to. Epic Games Store is a trademark of Epic Games, Inc.; GitHub is a trademark of GitHub, Inc. Yard Birds is not affiliated with the Cornell Lab of Ornithology, Chemnitz University of Technology, or the BirdNET-Pi or BirdNET-Go projects.</p>
 	<p><a href="https://marketplace.elgato.com/@fadingtojosh">FadingToJosh on the Elgato Marketplace</a> · <a href="https://github.com/FadingToJosh/streamdeck-plugins">This site on GitHub</a></p>
 </footer>
 
