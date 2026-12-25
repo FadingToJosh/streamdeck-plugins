@@ -1,8 +1,10 @@
 # Free Game Drops for Stream Deck: help and support
 
-Free Game Drops puts the Epic Games Store's free game giveaways on a Stream Deck key, a Stream Deck + dial, or the Stream Deck Neo infobar. When a giveaway is live that you haven't claimed, the key lights up and rotates through the cover art of each game, with the time left to grab it. Press it and each game's checkout page opens in your browser, where you click **Place Order** yourself. When everything is claimed, the key counts down to the next drop.
+Free Game Drops puts free game giveaways from the Epic Games Store, Steam, GOG and IndieGala on a Stream Deck key, a Stream Deck + dial, or the Stream Deck Neo infobar. When a giveaway is live that you haven't claimed, the key lights up and rotates through the cover art of each game, with the time left to grab it. Press it and each game's claim page opens in your browser, where you finish claiming it yourself. When everything is claimed, the key counts down to the next Epic drop.
 
-Nothing is claimed automatically, and the plugin never asks for your Epic account or password.
+Nothing is claimed automatically, and the plugin never asks for a store account or password.
+
+Steam, GOG and IndieGala support is new in version 1.2.0. If you don't see those stores in the settings, update the plugin.
 
 This folder holds the plugin's documentation. Support for all of FadingToJosh's Stream Deck plugins goes through this repository's issues. The plugin's source code isn't published here.
 
@@ -19,8 +21,9 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 1. **Install** Free Game Drops from the [Elgato Marketplace](https://marketplace.elgato.com/product/free-game-drops-2b55e096-410e-4d1d-94eb-cf41677dfe71). Needs Windows 10+ or macOS 12+, and Stream Deck 7.6+.
 2. **Place it.** Drag **Free Games** onto a key. It also works on a [Stream Deck + dial](#stream-deck--dials) and the [Neo infobar](#stream-deck-neo-infobar).
 3. **Set your store country** in the key's settings if it isn't your Epic account's country, since giveaways and prices can differ by region.
-4. **Optional:** skip free-to-play promos, set a minimum normal price, or turn off review scores. See [Settings](#settings).
-5. **Claim.** When the key lights up, press it. Each game's checkout page opens in your browser, where you click **Place Order** yourself.
+4. **Pick your stores.** Epic Games Store, Steam and GOG start on. IndieGala starts off, because it's mostly small indie games, often with no end date.
+5. **Optional:** skip free-to-play promos, set a minimum normal price, or turn off review scores. See [Settings](#settings).
+6. **Claim.** When the key lights up, press it. Each game's claim page opens in your browser. On Epic that's the checkout page, where you click **Place Order**. For the other stores it's a GamerPower link that forwards to the giveaway.
 
 There's no account or password to enter.
 
@@ -33,19 +36,19 @@ There's no account or password to enter.
 
 | Key | Meaning |
 | --- | --- |
-| Cover art, red stripe, `FREE 1/2` + time left | Free games you haven't claimed. With more than one, the key rotates every 4 seconds. |
-| Next game's art dimmed, green stripe, `✓ next` + countdown | Everything is claimed. The countdown shows days while 2 or more days remain, hours under 2 days, and hours and minutes under 2 hours. |
+| Cover art, red stripe, `FREE 1/2` (Epic) or `STEAM 1/2`, `GOG 1/2`, `INDIEGALA 1/2` + time left | Free games you haven't claimed. A `~` before the time means it's approximate. With more than one, the key rotates every 4 seconds. |
+| Epic's next game dimmed, green stripe, `✓ next` + countdown | Everything is claimed. The countdown shows days while 2 or more days remain, hours under 2 days, and hours and minutes under 2 hours. |
 | Coloured number in the top-right corner | The percentage of Steam user reviews that are positive. Green 80+, light green 70 to 79, yellow 40 to 69, red below 40. |
-| Grey `?` | The store couldn't be reached. Pressing opens the free games page. |
+| Grey `?` | No store could be reached. Pressing opens the free games page. |
 
-**Press** opens the checkout page (or the store page, if you choose that in settings) for every unclaimed game, and marks them claimed.
+**Press** opens the claim page (for Epic, checkout or the store page, whichever you choose in settings) for every unclaimed game, and marks them claimed.
 **Hold** for over a second to mark the current games as unclaimed again, for example if you closed checkout without ordering.
 
-The key can't see your Epic library, so "claimed" means "you pressed the key for it."
+The key can't see your game libraries, so "claimed" means "you pressed the key for it."
 
 ## Stream Deck + dials
 
-Drag Free Games onto a dial. The touch strip shows one game at a time: cover art, title, platform, normal price and time left. A red stripe means unclaimed; green means everything is claimed, and the strip shows the next game with a countdown.
+Drag Free Games onto a dial. The touch strip shows one game at a time: cover art, title, platform or store, normal price and time left. A red stripe means unclaimed; green means everything is claimed, and the strip shows the next game with a countdown.
 
 - **Turn** to browse the free games (or the upcoming ones once everything is claimed).
 - **Press the dial or tap the strip** to open the selected game and mark it claimed.
@@ -61,21 +64,22 @@ Drag Free Games onto the Neo's infobar. It shows how many games are left to clai
 
 ## Settings
 
-- **When pressed, open:** the checkout page or the store page.
+- **When pressed, open:** Epic's checkout page or store page.
+- **Epic Games Store, Steam, GOG, IndieGala:** turn each store on or off. Steam, GOG and IndieGala giveaways come from [GamerPower](https://www.gamerpower.com/). Offers that hand out keys through other sites are left out.
 - **Skip free-to-play promos:** hides "giveaways" of games that are always free.
 - **Show review score:** a badge in the corner of each game's art with the percentage of positive Steam user reviews: green 80 and up, light green 70 to 79, yellow 40 to 69, red below 40. Games that aren't on Steam under the same name, or have fewer than 10 reviews, show no badge.
 - **Only games normally priced at least:** hides giveaways of games below a normal price you choose.
 - **Ignore:** tick any game in the "Right now" list to hide it.
 - **Store country:** the country your Epic account is set to. Giveaways and prices can differ by region.
 
-Times come from the store's own UTC end dates, so daylight saving and your time zone are handled. The settings panel shows the next drop in your local time.
+Epic times come from the store's own UTC end dates, so daylight saving and your time zone are handled. End times for the other stores are approximate, because GamerPower doesn't give a time zone. The settings panel shows the next drop in your local time.
 
 Requirements: Stream Deck 7.6 or later, macOS 12+ or Windows 10+.
 
 ## Privacy
 
-The plugin collects no data and needs no login. It talks only to Epic's public store endpoints and image server. See [PRIVACY.md](PRIVACY.md).
+The plugin collects no data and needs no login. It talks to Epic's public store endpoints and image server, GamerPower (for the other stores) and Steam (for review scores). See [PRIVACY.md](PRIVACY.md).
 
 ---
 
-Free Game Drops is an independent project. It is not affiliated with or endorsed by Epic Games, Inc. or Elgato. Epic Games and Epic Games Store are trademarks of Epic Games, Inc. Steam is a trademark of Valve Corporation; review scores come from Steam user reviews.
+Free Game Drops is an independent project. It is not affiliated with or endorsed by Epic Games, Inc., Valve Corporation, GOG, IndieGala, GamerPower or Elgato. Epic Games and Epic Games Store are trademarks of Epic Games, Inc. Steam is a trademark of Valve Corporation; review scores come from Steam user reviews. Steam, GOG and IndieGala giveaway data comes from [GamerPower](https://www.gamerpower.com/).
