@@ -20,7 +20,7 @@
   .key .title { position:absolute; left:0; right:0; bottom:7%; text-align:center; font-weight:700; font-size:calc(var(--k) * .118); line-height:1.15; white-space:pre; text-shadow:0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; }
   .score { position:absolute; right:5.5%; top:9.5%; padding:.5% 6%; border-radius:5px; font-weight:800; font-size:calc(var(--k) * .15); line-height:1.35; color:#0b0c0f; z-index:2; }
   .score.stars { background:#000b; color:#ffd166; }
-  .seg .score { font-size:calc(var(--s) * 11px); right:auto; left:calc(var(--s) * 48px); top:calc(var(--s) * 17px); }
+  .seg .score { font-size:calc(var(--s) * 11px); right:calc(var(--s) * 122px); top:calc(var(--s) * 17px); }
   .key.star { outline:3px solid #fff4; outline-offset:3px; }
   .key.press { transform:scale(.94); transition:transform .08s; }
   .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 28px; max-width:1100px; font-size:clamp(13px,1.5vw,19px); color:var(--muted); }
@@ -32,7 +32,7 @@
   .legend .sw.red { background:var(--red); } .legend .sw.green { background:var(--green); }
   body[data-state] .legend span { opacity:.45; }
   body[data-state="red"] .legend .l-red, body[data-state="green"] .legend .l-green { opacity:1; color:var(--ink); box-shadow:inset 0 0 0 2px #ffffff40; }
-  body.rec .legend { font-size:24px; }
+  body.rec .legend { font-size:24px; max-width:none; }
   .note { position:fixed; left:16px; bottom:12px; color:#6d6f7d; font-size:12px; }
   .browser { position:fixed; right:24px; top:24px; width:min(380px,40vw); background:#fff; color:#111; border-radius:10px; box-shadow:0 20px 60px #000a; overflow:hidden; opacity:0; transform:translateY(-12px); transition:all .35s; }
   .browser.show { opacity:1; transform:none; }
@@ -88,7 +88,7 @@
   <div class="intro" id="intro">
     <svg class="logo" viewBox="0 0 256 256"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b45"/><stop offset="1" stop-color="#8a0a12"/></linearGradient></defs><rect width="256" height="256" rx="48" fill="url(#g)"/><g transform="translate(48 40) scale(6.6)" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z M3 7h18v4H3z M12 7v14 M12 7c-1.5-3-5.5-4-6-1.5S9 7 12 7z M12 7c1.5-3 5.5-4 6-1.5S15 7 12 7z"/></g></svg>
     <h1>Free Game Drops</h1>
-    <p>A Stream Deck key, dial and Neo infobar for Epic Games Store giveaways.</p>
+    <p>A Stream Deck key, dial and Neo infobar for Epic, Steam, GOG and IndieGala giveaways.</p>
     <p><b style="color:#ff5a61">Red</b> means there's a free game you haven't claimed. <b style="color:#3ccf6e">Green ✓</b> means you're all set until the next drop.</p>
     <p style="font-size:clamp(12px,1.3vw,16px)">Simulation: game titles and cover art are made-up placeholders, and time is sped up.</p>
   </div>
@@ -103,10 +103,10 @@
     <div class="nkeys"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
     <div class="nrow"><div class="tp"></div><div class="ibar"><div class="nart"></div><div class="n1"></div><div class="n2"></div></div><div class="tp"></div></div>
   </div>
-  <div class="legend" id="legend"><span class="l-red"><i class="sw red"></i><b>Red bar, "FREE"</b> free now and not claimed yet</span><span class="l-green"><i class="sw green"></i><b>Green bar, "✓"</b> all claimed: shows next week's game</span></div>
+  <div class="legend" id="legend"><span class="l-red"><i class="sw red"></i><b>Red bar</b> free now and not claimed yet</span><span class="l-green"><i class="sw green"></i><b>Green bar, "✓"</b> all claimed: shows Epic's next game</span></div>
   <div class="caption" id="cap"></div>
-  <div class="browser" id="browser"><div class="bar">store checkout</div><div class="body"><div class="thumb" id="bthumb"></div><div><div id="btitle" style="font-weight:700"></div><div style="font-size:13px;color:#666">Price: Free</div><div class="btn">Place Order</div></div></div></div>
-  <div class="note">Not affiliated with or endorsed by Epic Games, Inc.</div>
+  <div class="browser" id="browser"><div class="bar" id="bbar">store checkout</div><div class="body"><div class="thumb" id="bthumb"></div><div><div id="btitle" style="font-weight:700"></div><div style="font-size:13px;color:#666">Price: Free</div><div class="btn" id="bbtn">Place Order</div></div></div></div>
+  <div class="note">Not affiliated with or endorsed by any store named here.</div>
 
 <script>
 // Placeholder cover art: original abstract posters, no real games.
@@ -122,7 +122,7 @@ function cover(a, b, c, shape) {
 }
 const GAMES = {
   lantern: { title: "Lantern Drift", art: cover("#1b2a6b", "#f08a5d", "#ffd166", "sun") },
-  orchard: { title: "Copper Orchard", art: cover("#0b3d2e", "#7bc96f", "#f4a259", "hills") },
+  orchard: { title: "Copper Orchard", steam: true, art: cover("#0b3d2e", "#7bc96f", "#f4a259", "hills") },
   ferry: { title: "Starfall Ferry", art: cover("#120c2e", "#5b3cc4", "#ffe66d", "orbit") },
   keep: { title: "Pocket Keep", art: cover("#3b1f1f", "#d1495b", "#edae49", "tower") },
 };
@@ -178,6 +178,8 @@ async function press(game) {
   keys[STAR].classList.remove("press");
   document.getElementById("bthumb").style.backgroundImage = game.art;
   document.getElementById("btitle").textContent = game.title;
+  document.getElementById("bbar").textContent = game.steam ? "store page" : "store checkout";
+  document.getElementById("bbtn").textContent = game.steam ? "Add to Account" : "Place Order";
   browser.classList.add("show");
 }
 
@@ -216,7 +218,7 @@ function setNeo(st) {
 }
 const DIAL = {
   a: { art: GAMES.lantern.art, badge: "#e0141e", title: GAMES.lantern.title, sub: "PC · was 19.99", time: "2d left", count: "1 of 2 · turn dial", score: SCORE.lantern },
-  b: { art: GAMES.orchard.art, badge: "#e0141e", title: GAMES.orchard.title, sub: "PC · was 14.99", time: "2d left", count: "2 of 2 · turn dial", score: SCORE.orchard },
+  b: { art: GAMES.orchard.art, badge: "#e0141e", title: GAMES.orchard.title, sub: "Steam · was 14.99", time: "~4d left", count: "2 of 2 · turn dial", score: SCORE.orchard },
   done: { art: GAMES.ferry.art, badge: "#2bb24c", dim: true, title: "✓ All claimed", sub: "Next: " + GAMES.ferry.title, time: "in 3d", score: SCORE.ferry },
 };
 
@@ -225,9 +227,9 @@ if (params.has("record")) document.body.classList.add("rec");
 // Static frames for gallery screenshots: ?frame=free|rotate2|mobile|claimed|dial|neo
 const FRAMES = {
   free: () => { head("Never miss a free game"); setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Lights up with the cover art of every free game you haven't claimed."); },
-  rotate2: () => { head("Rotates through every freebie"); setKey({ art: GAMES.orchard.art, score: SCORE.orchard, badge: "#e0141e", title: "FREE 2/2\n2d left" }); cap("Two games this week? The key cycles through both, every 4 seconds."); },
+  rotate2: () => { head("Epic, Steam, GOG and IndieGala"); setKey({ art: GAMES.orchard.art, score: SCORE.orchard, badge: "#e0141e", title: "STEAM 2/2\n~4d left" }); cap("The key rotates through every free game and names the store. Turn each store on or off."); },
   mobile: () => { head("PC and mobile giveaways"); setKey({ art: GAMES.keep.art, score: SCORE.keep, badge: "#e0141e", title: "FREE (A)\n31h left" }); cap("Turn on Android or iOS freebies, or leave them off. Your call."); },
-  claimed: () => { head("Counts down to the next drop"); setKey({ art: GAMES.ferry.art, score: SCORE.ferry, badge: "#2bb24c", dim: true, title: "✓ next\n3d" }); cap("All claimed? It shows next week's game and how long until it unlocks."); },
+  claimed: () => { head("Counts down to the next drop"); setKey({ art: GAMES.ferry.art, score: SCORE.ferry, badge: "#2bb24c", dim: true, title: "✓ next\n3d" }); cap("All claimed? It shows Epic's next free game and how long until it unlocks."); },
   score: () => { head("See if it's worth it"); setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n2d left" }); cap("Each game shows how many Steam players recommend it."); },
   dial: () => { head("Turn the dial to browse"); show("plus"); setDial(DIAL.a); cap("On Stream Deck +, turn the dial to flip through free games. Press or tap to open one."); },
   neo: () => { head("Stream Deck Neo infobar"); show("neo"); setNeo({ art: GAMES.lantern.art, l1: "2 free games to claim", l2: GAMES.lantern.title + " · Steam 92% · 2d left" }); cap("On Stream Deck Neo, the infobar shows what's left to claim, or the next drop."); },
@@ -245,20 +247,20 @@ async function run() {
   // 1. New drop
   head("Never miss a free game");
   setKey({ title: "" });
-  cap("Thursday, 8 AM Pacific: new free games go live.");
+  cap("New free games go live.");
   await wait(2200);
   for (let i = 0; i < 2; i++) {
     setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n7d left" });
     cap("The key lights up with the cover art of each unclaimed game…");
     await wait(2400);
-    setKey({ art: GAMES.orchard.art, score: SCORE.orchard, badge: "#e0141e", title: "FREE 2/2\n7d left" });
-    cap("…and rotates between them, each with its Steam review score.");
+    setKey({ art: GAMES.orchard.art, score: SCORE.orchard, badge: "#e0141e", title: "STEAM 2/2\n~9d left" });
+    cap("…and rotates between them, naming the store and the Steam review score.");
     await wait(2400);
   }
   // 2. Press
   head("One press to claim");
   setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n7d left" });
-  cap("Press it: each game's checkout page opens. You click Place Order yourself, with no bots and no stored password.");
+  cap("Press it and that game's claim page opens. You finish claiming it yourself: no bots, no password.");
   await press(GAMES.lantern);
   await wait(3200);
   browser.classList.remove("show");
@@ -300,10 +302,10 @@ async function run() {
   // 5. Next drop
   head("And it starts over");
   setKey({ art: GAMES.ferry.art, score: SCORE.ferry, badge: "#e0141e", title: "FREE\n7d left" });
-  cap("Times come from the store's own UTC end dates, so daylight saving and time zones just work.");
+  cap("Epic's countdown follows your time zone. End times for the other stores are approximate.");
   await wait(3500);
   head("Free Game Drops");
-  cap("Works on keys, Stream Deck + dials and the Neo infobar. Filters for free-to-play promos, a minimum normal price, and an ignore list.");
+  cap("Works on keys, Stream Deck + dials and the Neo infobar. Pick your stores and skip the filler.");
   await wait(4000);
   if (!params.has("record")) run();
 }
