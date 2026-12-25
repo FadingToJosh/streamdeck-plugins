@@ -260,7 +260,7 @@ async function run() {
   // 2. Press
   head("One press to claim");
   setKey({ art: GAMES.lantern.art, score: SCORE.lantern, badge: "#e0141e", title: "FREE 1/2\n7d left" });
-  cap("Press it and each game's claim page opens. You finish claiming it yourself: no bots, no password.");
+  cap("Press it and that game's claim page opens. You finish claiming it yourself: no bots, no password.");
   await press(GAMES.lantern);
   await wait(3200);
   browser.classList.remove("show");

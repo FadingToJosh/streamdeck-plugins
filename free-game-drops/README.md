@@ -1,6 +1,6 @@
 # Free Game Drops for Stream Deck: help and support
 
-Free Game Drops puts free game giveaways from the Epic Games Store, Steam, GOG and IndieGala on a Stream Deck key, a Stream Deck + dial, or the Stream Deck Neo infobar. When a giveaway is live that you haven't claimed, the key lights up and rotates through the cover art of each game, with the time left to grab it. Press it and each game's claim page opens in your browser, where you finish claiming it yourself. When everything is claimed, the key counts down to the next Epic drop.
+Free Game Drops puts free game giveaways from the Epic Games Store, Steam, GOG and IndieGala on a Stream Deck key, a Stream Deck + dial, or the Stream Deck Neo infobar. When a giveaway is live that you haven't claimed, the key lights up and rotates through the cover art of each game, with the time left to grab it. Press it and the claim page for the game on the key opens in your browser, where you finish claiming it yourself. When everything is claimed, the key counts down to the next Epic drop.
 
 Nothing is claimed automatically, and the plugin never asks for a store account or password.
 
@@ -23,7 +23,7 @@ This folder holds the plugin's documentation. Support for all of FadingToJosh's 
 3. **Set your store country** in the key's settings if it isn't your Epic account's country, since giveaways and prices can differ by region.
 4. **Pick your stores.** Epic Games Store, Steam and GOG start on. IndieGala starts off, because it's mostly small indie games, often with no end date.
 5. **Optional:** skip free-to-play promos, set a minimum normal price, or turn off review scores. See [Settings](#settings).
-6. **Claim.** When the key lights up, press it. Each game's claim page opens in your browser. On Epic that's the checkout page, where you click **Place Order**. For the other stores it's a GamerPower link that forwards to the giveaway.
+6. **Claim.** When the key lights up, press it. The claim page for the game on the key opens in your browser, and the key moves on to the next game. On Epic that's the checkout page, where you click **Place Order**. For the other stores it's a GamerPower link that forwards to the giveaway.
 
 There's no account or password to enter.
 
@@ -41,8 +41,8 @@ There's no account or password to enter.
 | Coloured number in the top-right corner | The percentage of Steam user reviews that are positive. Green 80+, light green 70 to 79, yellow 40 to 69, red below 40. |
 | Grey `?` | No store could be reached. Pressing opens the free games page. |
 
-**Press** opens the claim page (for Epic, checkout or the store page, whichever you choose in settings) for every unclaimed game, and marks them claimed.
-**Hold** for over a second to mark the current games as unclaimed again, for example if you closed checkout without ordering.
+**Press** opens the claim page (for Epic, checkout or the store page, whichever you choose in settings) for the game on the key, marks it claimed, and moves on to the next one. To open and mark every unclaimed game at once, change **Each key press opens** in settings.
+**Hold** for over a second to mark the current games as unclaimed again, for example if you closed checkout without ordering. To bring back just one, click **undo** next to it in the settings.
 
 The key can't see your game libraries, so "claimed" means "you pressed the key for it."
 
@@ -65,6 +65,7 @@ Drag Free Games onto the Neo's infobar. It shows how many games are left to clai
 ## Settings
 
 - **When pressed, open:** Epic's checkout page or store page.
+- **Each key press opens:** only the game shown (the default), or all unclaimed games, each in its own tab. Dials always open the selected game.
 - **Epic Games Store, Steam, GOG, IndieGala:** turn each store on or off. Steam, GOG and IndieGala giveaways come from [GamerPower](https://www.gamerpower.com/). Offers that hand out keys through other sites are left out.
 - **Skip free-to-play promos:** hides "giveaways" of games that are always free.
 - **Show review score:** a badge in the corner of each game's art with the percentage of positive Steam user reviews: green 80 and up, light green 70 to 79, yellow 40 to 69, red below 40. Games that aren't on Steam under the same name, or have fewer than 10 reviews, show no badge.
